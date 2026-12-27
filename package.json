@@ -1,0 +1,15 @@
+{
+  "name": "study-portal",
+  "description": "Turns your lecture files into narrated whiteboard lessons, on your own Mac",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "setup": "bash ingest/setup.sh && bash tts/setup.sh",
+    "demo": "node samples/demo.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

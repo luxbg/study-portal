@@ -1,0 +1,10 @@
+# your own files, lessons and recordings never leave this computer
+data/
+.backup/
+
+.venv/
+tts/models/
+ingest/ocr
+__pycache__/
+.DS_Store
+*.log

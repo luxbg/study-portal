@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" font-family="sans-serif" font-size="24">
+<rect width="900" height="500" fill="#fff"/>
+<rect x="40" y="40" width="820" height="420" rx="70" fill="#dcefd3" stroke="#3d6b35" stroke-width="16"/>
+<circle cx="450" cy="250" r="90" fill="#c9b6e4" stroke="#4b3575" stroke-width="6"/>
+<text x="450" y="258" text-anchor="middle" fill="#222">nucleus</text>
+<ellipse cx="220" cy="180" rx="90" ry="45" fill="#7fbf6a"/><ellipse cx="690" cy="340" rx="90" ry="45" fill="#7fbf6a"/>
+<ellipse cx="660" cy="150" rx="120" ry="60" fill="#bfe3f5"/><text x="660" y="158" text-anchor="middle" fill="#222">vacuole</text>
+<text x="220" y="188" text-anchor="middle" fill="#222">chloroplast</text>
+</svg>

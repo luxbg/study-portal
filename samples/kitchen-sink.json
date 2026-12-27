@@ -1,0 +1,1320 @@
+{
+ "id": "kitchen-sink",
+ "title": "Every board item (test part)",
+ "warnings": [
+  "The page 12 diagram was partly illegible; check the third label."
+ ],
+ "scenes": [
+  {
+   "id": "k-text",
+   "title": "Text styles and callouts",
+   "layout": "single",
+   "items": [
+    {
+     "id": "a",
+     "type": "text",
+     "slot": "main",
+     "text": "A title line that names the idea",
+     "style": "title"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "slot": "main",
+     "text": "A big statement with inline maths $E = mc^2$ and money: $40 and $30.",
+     "style": "big"
+    },
+    {
+     "id": "c",
+     "type": "callout",
+     "slot": "main",
+     "tone": "warning",
+     "text": "Never trust <img src=x onerror=alert(1)> in lecture text."
+    },
+    {
+     "id": "d",
+     "type": "callout",
+     "slot": "main",
+     "tone": "example",
+     "text": "An example callout with $\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$ inside."
+    }
+   ],
+   "steps": [
+    {
+     "id": "k-text-1",
+     "say": "This scene shows the text styles.",
+     "do": [
+      {
+       "op": "show",
+       "target": "a"
+      },
+      {
+       "op": "show",
+       "target": "b",
+       "at": 0.4
+      },
+      {
+       "op": "mark",
+       "target": "b",
+       "tone": "focus",
+       "at": 0.7
+      }
+     ],
+     "audio": "audio/silence.wav",
+     "duration": 3
+    },
+    {
+     "id": "k-text-2",
+     "say": "And these are callouts.",
+     "do": [
+      {
+       "op": "show",
+       "target": "c"
+      },
+      {
+       "op": "show",
+       "target": "d",
+       "at": 0.5
+      }
+     ],
+     "ask": {
+      "kind": "choice",
+      "question": "A very long exam question to stress the side panel: which of the following statements about encapsulation is correct in an object oriented language?",
+      "options": [
+       "It hides state behind methods, so callers cannot break invariants.",
+       "It means a class can have only one parent class.",
+       "It is the same as polymorphism, with another name.",
+       "It copies the fields of a parent into the child.",
+       "None of the above statements is correct."
+      ],
+      "correct": 0,
+      "exam": true,
+      "examId": "k1",
+      "answerFromSource": true,
+      "file": "A very long file name of last year final exam (version B).pdf",
+      "page": 12,
+      "why": "Encapsulation is about hiding state behind methods."
+     },
+     "whyAudio": "audio/silence.wav",
+     "whyDuration": 3
+    }
+   ]
+  },
+  {
+   "id": "k-code",
+   "title": "Maximum list, maximum code, trace",
+   "layout": "split",
+   "items": [
+    {
+     "id": "code",
+     "type": "code",
+     "slot": "main",
+     "language": "python",
+     "lines": [
+      "def binary_search(a, target):",
+      "    lo, hi = 0, len(a) - 1",
+      "    steps = 0",
+      "    while lo <= hi:",
+      "        mid = (lo + hi) // 2",
+      "        steps += 1",
+      "        if a[mid] == target:",
+      "            return mid, steps",
+      "        if a[mid] < target:",
+      "            lo = mid + 1",
+      "        else:",
+      "            hi = mid - 1",
+      "    return -1, steps  # not found: report how many probes it took",
+      "print(binary_search([2, 3, 5, 7, 11, 13, 17], 13))"
+     ]
+    },
+    {
+     "id": "tr",
+     "type": "table",
+     "slot": "side",
+     "columns": [
+      "step",
+      "lo",
+      "hi",
+      "mid",
+      "a[mid]"
+     ],
+     "rows": [
+      [
+       "1",
+       "0",
+       "6",
+       "3",
+       "7"
+      ],
+      [
+       "2",
+       "4",
+       "6",
+       "5",
+       "13"
+      ]
+     ],
+     "caption": "Trace for target 13"
+    },
+    {
+     "id": "l",
+     "type": "list",
+     "slot": "side",
+     "entries": [
+      "Point number 1: supercalifragilistic polymorphism encapsulation and inheritance",
+      "Point number 2: supercalifragilistic polymorphism encapsulation and inheritance",
+      "Point number 3: supercalifragilistic polymorphism encapsulation and inheritance",
+      "Fourth short one",
+      "Fifth short one",
+      "Sixth short one"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "k-code-1",
+     "say": "Here is binary search on one concrete input.",
+     "do": [
+      {
+       "op": "show",
+       "target": "code"
+      },
+      {
+       "op": "show",
+       "target": "tr",
+       "blank": true
+      }
+     ]
+    },
+    {
+     "id": "k-code-2",
+     "say": "First probe, the middle.",
+     "do": [
+      {
+       "op": "mark",
+       "target": "code/5",
+       "tone": "focus"
+      },
+      {
+       "op": "fill",
+       "target": "tr/r1c1"
+      },
+      {
+       "op": "fill",
+       "target": "tr/r1c2"
+      },
+      {
+       "op": "fill",
+       "target": "tr/r1c3"
+      },
+      {
+       "op": "fill",
+       "target": "tr/r1c4",
+       "at": 0.4
+      },
+      {
+       "op": "fill",
+       "target": "tr/r1c5",
+       "at": 0.7
+      }
+     ]
+    },
+    {
+     "id": "k-code-3",
+     "say": "Second probe finds it.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "code/5"
+      },
+      {
+       "op": "mark",
+       "target": "code/8",
+       "tone": "good"
+      },
+      {
+       "op": "mark",
+       "target": "code/13",
+       "tone": "bad",
+       "at": 0.5
+      },
+      {
+       "op": "fill",
+       "target": "tr/r2c1",
+       "at": 0.0
+      },
+      {
+       "op": "fill",
+       "target": "tr/r2c2",
+       "at": 0.17
+      },
+      {
+       "op": "fill",
+       "target": "tr/r2c3",
+       "at": 0.34
+      },
+      {
+       "op": "fill",
+       "target": "tr/r2c4",
+       "at": 0.51
+      },
+      {
+       "op": "fill",
+       "target": "tr/r2c5",
+       "at": 0.68
+      }
+     ]
+    },
+    {
+     "id": "k-code-4",
+     "say": "Six list entries.",
+     "do": [
+      {
+       "op": "show",
+       "target": "l"
+      },
+      {
+       "op": "mark",
+       "target": "l/2",
+       "tone": "focus"
+      },
+      {
+       "op": "mark",
+       "target": "l/3",
+       "tone": "good"
+      },
+      {
+       "op": "mark",
+       "target": "l/4",
+       "tone": "bad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-uml",
+   "title": "UML class diagram",
+   "layout": "single",
+   "items": [
+    {
+     "id": "u",
+     "type": "graph",
+     "slot": "main",
+     "nodes": [
+      {
+       "id": "shape",
+       "label": "«abstract» Shape",
+       "x": 45,
+       "y": 0,
+       "shape": "box",
+       "compartments": [
+        [
+         "- name: String"
+        ],
+        [
+         "+ area(): double"
+        ]
+       ]
+      },
+      {
+       "id": "circle",
+       "label": "Circle",
+       "x": 10,
+       "y": 75,
+       "shape": "box",
+       "compartments": [
+        [
+         "- r: double"
+        ],
+        [
+         "+ area(): double"
+        ]
+       ]
+      },
+      {
+       "id": "rect",
+       "label": "Rectangle",
+       "x": 50,
+       "y": 75,
+       "shape": "box",
+       "compartments": [
+        [
+         "- w: double",
+         "- h: double"
+        ],
+        [
+         "+ area(): double"
+        ]
+       ]
+      },
+      {
+       "id": "canvas",
+       "label": "Canvas",
+       "x": 100,
+       "y": 0,
+       "shape": "box",
+       "compartments": [
+        [
+         "- title: String"
+        ],
+        [
+         "+ draw(): void"
+        ]
+       ]
+      },
+      {
+       "id": "layer",
+       "label": "Layer",
+       "x": 100,
+       "y": 75,
+       "shape": "box"
+      }
+     ],
+     "edges": [
+      {
+       "id": "g1",
+       "from": "circle",
+       "to": "shape",
+       "arrow": true,
+       "head": "triangle"
+      },
+      {
+       "id": "g2",
+       "from": "rect",
+       "to": "shape",
+       "arrow": true,
+       "head": "triangle"
+      },
+      {
+       "id": "ag",
+       "from": "shape",
+       "to": "canvas",
+       "arrow": true,
+       "head": "diamond",
+       "fromLabel": "0..*",
+       "toLabel": "1",
+       "label": "drawn on"
+      },
+      {
+       "id": "co",
+       "from": "layer",
+       "to": "canvas",
+       "arrow": true,
+       "head": "diamondFilled",
+       "fromLabel": "1..*",
+       "toLabel": "1"
+      },
+      {
+       "id": "dep",
+       "from": "rect",
+       "to": "layer",
+       "arrow": true,
+       "dashed": true,
+       "label": "uses"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "k-uml-1",
+     "say": "A class diagram, built box by box.",
+     "do": [
+      {
+       "op": "show",
+       "target": "u"
+      },
+      {
+       "op": "show",
+       "target": "u/shape"
+      },
+      {
+       "op": "show",
+       "target": "u/circle",
+       "at": 0.3
+      },
+      {
+       "op": "show",
+       "target": "u/rect",
+       "at": 0.5
+      },
+      {
+       "op": "show",
+       "target": "u/canvas",
+       "at": 0.7
+      },
+      {
+       "op": "show",
+       "target": "u/layer",
+       "at": 0.8
+      }
+     ]
+    },
+    {
+     "id": "k-uml-2",
+     "say": "Now the relationships.",
+     "do": [
+      {
+       "op": "show",
+       "target": "u/g1"
+      },
+      {
+       "op": "show",
+       "target": "u/g2",
+       "at": 0.2
+      },
+      {
+       "op": "show",
+       "target": "u/ag",
+       "at": 0.4
+      },
+      {
+       "op": "show",
+       "target": "u/co",
+       "at": 0.6
+      },
+      {
+       "op": "show",
+       "target": "u/dep",
+       "at": 0.8
+      },
+      {
+       "op": "mark",
+       "target": "u/g1",
+       "tone": "focus"
+      }
+     ]
+    },
+    {
+     "id": "k-uml-3",
+     "say": "Highlight the parent class.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "u"
+      },
+      {
+       "op": "mark",
+       "target": "u/shape",
+       "tone": "focus"
+      },
+      {
+       "op": "mark",
+       "target": "u/ag",
+       "tone": "good"
+      },
+      {
+       "op": "mark",
+       "target": "u/dep",
+       "tone": "bad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-flow",
+   "title": "Flowchart, data flow and ERD shapes",
+   "layout": "split",
+   "items": [
+    {
+     "id": "f",
+     "type": "graph",
+     "slot": "main",
+     "nodes": [
+      {
+       "id": "s",
+       "label": "Start",
+       "x": 50,
+       "y": 0,
+       "shape": "round"
+      },
+      {
+       "id": "d",
+       "label": "Paid?",
+       "x": 50,
+       "y": 35,
+       "shape": "diamond"
+      },
+      {
+       "id": "y",
+       "label": "Ship order",
+       "x": 15,
+       "y": 75,
+       "shape": "box"
+      },
+      {
+       "id": "n",
+       "label": "Send reminder",
+       "x": 85,
+       "y": 75,
+       "shape": "box"
+      },
+      {
+       "id": "z",
+       "label": "End",
+       "x": 50,
+       "y": 100,
+       "shape": "round"
+      }
+     ],
+     "edges": [
+      {
+       "id": "a",
+       "from": "s",
+       "to": "d",
+       "arrow": true
+      },
+      {
+       "id": "b",
+       "from": "d",
+       "to": "y",
+       "arrow": true,
+       "label": "yes"
+      },
+      {
+       "id": "c",
+       "from": "d",
+       "to": "n",
+       "arrow": true,
+       "label": "no"
+      },
+      {
+       "id": "e",
+       "from": "y",
+       "to": "z",
+       "arrow": true
+      },
+      {
+       "id": "f",
+       "from": "n",
+       "to": "d",
+       "arrow": true,
+       "dashed": true,
+       "label": "again"
+      },
+      {
+       "id": "g",
+       "from": "d",
+       "to": "n",
+       "arrow": true
+      }
+     ]
+    },
+    {
+     "id": "er",
+     "type": "graph",
+     "slot": "side",
+     "nodes": [
+      {
+       "id": "u",
+       "label": "Customer",
+       "x": 0,
+       "y": 0,
+       "shape": "actor"
+      },
+      {
+       "id": "p",
+       "label": "1 Process order",
+       "x": 60,
+       "y": 0,
+       "shape": "circle"
+      },
+      {
+       "id": "db",
+       "label": "D1 Orders",
+       "x": 60,
+       "y": 60,
+       "shape": "store"
+      },
+      {
+       "id": "it",
+       "label": "Item",
+       "x": 0,
+       "y": 60,
+       "shape": "box"
+      }
+     ],
+     "edges": [
+      {
+       "id": "x",
+       "from": "u",
+       "to": "p",
+       "arrow": true,
+       "label": "order"
+      },
+      {
+       "id": "w",
+       "from": "p",
+       "to": "db",
+       "arrow": true
+      },
+      {
+       "id": "cr",
+       "from": "it",
+       "to": "db",
+       "arrow": true,
+       "head": "crow",
+       "label": "has"
+      },
+      {
+       "id": "self",
+       "from": "it",
+       "to": "it",
+       "arrow": true,
+       "head": "arrow"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "k-flow-1",
+     "say": "A flowchart and some other shapes.",
+     "do": [
+      {
+       "op": "show",
+       "target": "f"
+      },
+      {
+       "op": "show",
+       "target": "er"
+      }
+     ]
+    },
+    {
+     "id": "k-flow-2",
+     "say": "Follow the yes branch.",
+     "do": [
+      {
+       "op": "mark",
+       "target": "f/d",
+       "tone": "focus"
+      },
+      {
+       "op": "mark",
+       "target": "f/b",
+       "tone": "good"
+      },
+      {
+       "op": "mark",
+       "target": "f/y",
+       "tone": "good"
+      },
+      {
+       "op": "mark",
+       "target": "er/p",
+       "tone": "focus"
+      },
+      {
+       "op": "mark",
+       "target": "er/db",
+       "tone": "bad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-plot",
+   "title": "Bars, line, points and area",
+   "layout": "split",
+   "items": [
+    {
+     "id": "p",
+     "type": "plot",
+     "slot": "main",
+     "xLabel": "week",
+     "yLabel": "hours studied",
+     "xRange": [
+      0,
+      6
+     ],
+     "yRange": [
+      -2,
+      12
+     ],
+     "series": [
+      {
+       "id": "bars",
+       "kind": "bars",
+       "label": "Actual",
+       "points": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         5
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         4,
+         8
+        ],
+        [
+         5,
+         11
+        ]
+       ]
+      },
+      {
+       "id": "trend",
+       "kind": "line",
+       "label": "Trend $y = 2x$",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         6,
+         12
+        ]
+       ]
+      },
+      {
+       "id": "zone",
+       "kind": "area",
+       "label": "Goal zone",
+       "points": [
+        [
+         0,
+         8
+        ],
+        [
+         6,
+         8
+        ],
+        [
+         6,
+         12
+        ],
+        [
+         0,
+         12
+        ]
+       ]
+      },
+      {
+       "id": "pt",
+       "kind": "points",
+       "label": "Exam week",
+       "points": [
+        [
+         5,
+         11
+        ]
+       ]
+      },
+      {
+       "id": "many",
+       "kind": "points",
+       "label": "Quizzes",
+       "points": [
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         7
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m",
+     "type": "math",
+     "slot": "side",
+     "tex": "\\hat{y} = \\beta_0 + \\beta_1 x + \\varepsilon"
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "slot": "side",
+     "text": "A short note next to the chart.",
+     "style": "note"
+    }
+   ],
+   "steps": [
+    {
+     "id": "k-plot-1",
+     "say": "A plot with every kind of series.",
+     "do": [
+      {
+       "op": "show",
+       "target": "p"
+      },
+      {
+       "op": "show",
+       "target": "m"
+      },
+      {
+       "op": "show",
+       "target": "t"
+      }
+     ]
+    },
+    {
+     "id": "k-plot-2",
+     "say": "Focus the trend.",
+     "do": [
+      {
+       "op": "mark",
+       "target": "p/trend",
+       "tone": "focus"
+      },
+      {
+       "op": "mark",
+       "target": "p/pt",
+       "tone": "good"
+      },
+      {
+       "op": "mark",
+       "target": "p/bars",
+       "tone": "bad",
+       "at": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-big",
+   "title": "Maximum size table: nine by nine",
+   "layout": "single",
+   "items": [
+    {
+     "id": "b",
+     "type": "table",
+     "slot": "main",
+     "columns": [
+      "×",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      [
+       "2",
+       "4",
+       "6",
+       "8",
+       "10",
+       "12",
+       "14",
+       "16",
+       "18"
+      ],
+      [
+       "3",
+       "6",
+       "9",
+       "12",
+       "15",
+       "18",
+       "21",
+       "24",
+       "27"
+      ],
+      [
+       "4",
+       "8",
+       "12",
+       "16",
+       "20",
+       "24",
+       "28",
+       "32",
+       "36"
+      ],
+      [
+       "5",
+       "10",
+       "15",
+       "20",
+       "25",
+       "30",
+       "35",
+       "40",
+       "45"
+      ],
+      [
+       "6",
+       "12",
+       "18",
+       "24",
+       "30",
+       "36",
+       "42",
+       "48",
+       "54"
+      ],
+      [
+       "7",
+       "14",
+       "21",
+       "28",
+       "35",
+       "42",
+       "49",
+       "56",
+       "63"
+      ],
+      [
+       "8",
+       "16",
+       "24",
+       "32",
+       "40",
+       "48",
+       "56",
+       "64",
+       "72"
+      ],
+      [
+       "9",
+       "18",
+       "27",
+       "36",
+       "45",
+       "54",
+       "63",
+       "72",
+       "81"
+      ]
+     ],
+     "caption": "Times table"
+    }
+   ],
+   "steps": [
+    {
+     "id": "k-big-1",
+     "say": "The largest table the writer may make.",
+     "do": [
+      {
+       "op": "show",
+       "target": "b"
+      },
+      {
+       "op": "mark",
+       "target": "b/r7",
+       "tone": "focus"
+      },
+      {
+       "op": "mark",
+       "target": "b/c8",
+       "tone": "good"
+      }
+     ]
+    },
+    {
+     "id": "k-big-2",
+     "say": "One cell changes.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "b"
+      },
+      {
+       "op": "fill",
+       "target": "b/r9c9",
+       "value": "overwritten value"
+      },
+      {
+       "op": "mark",
+       "target": "b/r9c9",
+       "tone": "bad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-ar",
+   "title": "Arabic: right to left",
+   "layout": "split",
+   "items": [
+    {
+     "id": "a",
+     "type": "text",
+     "slot": "main",
+     "text": "البرمجة الخطية تساعدنا على اختيار أفضل خطة.",
+     "style": "title"
+    },
+    {
+     "id": "l",
+     "type": "list",
+     "slot": "main",
+     "entries": [
+      "المتغيرات هي ما نقرره",
+      "القيود تحدد المنطقة الممكنة",
+      "دالة الهدف $Z = 5x + 2y$"
+     ]
+    },
+    {
+     "id": "t",
+     "type": "table",
+     "slot": "side",
+     "columns": [
+      "المنتج",
+      "الربح"
+     ],
+     "rows": [
+      [
+       "طاولة",
+       "5"
+      ],
+      [
+       "كرسي",
+       "2"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "k-ar-1",
+     "say": "This scene checks right to left text.",
+     "do": [
+      {
+       "op": "show",
+       "target": "a"
+      },
+      {
+       "op": "show",
+       "target": "l",
+       "at": 0.3
+      },
+      {
+       "op": "show",
+       "target": "t",
+       "at": 0.6
+      },
+      {
+       "op": "mark",
+       "target": "l/2",
+       "tone": "focus"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-img",
+   "title": "A source picture with regions",
+   "layout": "single",
+   "items": [
+    {
+     "id": "i",
+     "type": "image",
+     "slot": "main",
+     "src": "pages/cell.svg",
+     "alt": "Drawing of a plant cell",
+     "regions": [
+      {
+       "id": "nucleus",
+       "x": 38,
+       "y": 30,
+       "w": 24,
+       "h": 40
+      },
+      {
+       "id": "wall",
+       "x": 2,
+       "y": 4,
+       "w": 96,
+       "h": 92
+      }
+     ]
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "slot": "main",
+     "text": "Only used when redrawing would lose something.",
+     "style": "note"
+    }
+   ],
+   "steps": [
+    {
+     "id": "k-img-1",
+     "say": "This picture comes from the source page.",
+     "do": [
+      {
+       "op": "show",
+       "target": "i"
+      },
+      {
+       "op": "show",
+       "target": "t"
+      }
+     ]
+    },
+    {
+     "id": "k-img-2",
+     "say": "Here is the nucleus.",
+     "do": [
+      {
+       "op": "mark",
+       "target": "i/nucleus",
+       "tone": "focus"
+      }
+     ]
+    },
+    {
+     "id": "k-img-3",
+     "say": "And the cell wall.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "i/nucleus"
+      },
+      {
+       "op": "mark",
+       "target": "i/wall",
+       "tone": "good"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-plot-stress",
+   "title": "Plot stress: negative, huge and tiny numbers",
+   "layout": "split",
+   "items": [
+    {
+     "id": "big",
+     "type": "plot",
+     "slot": "main",
+     "xLabel": "units sold",
+     "yLabel": "cash, dollars",
+     "xRange": [
+      0,
+      2000000
+     ],
+     "yRange": [
+      -100000,
+      30000
+     ],
+     "series": [
+      {
+       "id": "cash",
+       "kind": "bars",
+       "label": "Cash flow",
+       "points": [
+        [
+         200000,
+         -100000
+        ],
+        [
+         600000,
+         -60000
+        ],
+        [
+         1000000,
+         -20000
+        ],
+        [
+         1400000,
+         10000
+        ],
+        [
+         1800000,
+         30000
+        ]
+       ]
+      },
+      {
+       "id": "even",
+       "kind": "points",
+       "label": "Break-even, a rather long point label",
+       "points": [
+        [
+         2000000,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tiny",
+     "type": "plot",
+     "slot": "side",
+     "xLabel": "error rate",
+     "yLabel": "change",
+     "xRange": [
+      -0.0003,
+      0.0003
+     ],
+     "yRange": [
+      -2e-05,
+      2e-05
+     ],
+     "series": [
+      {
+       "id": "l",
+       "kind": "line",
+       "label": "Trend",
+       "points": [
+        [
+         -0.0003,
+         -2e-05
+        ],
+        [
+         0.0003,
+         2e-05
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "k-plot-stress-1",
+     "say": "Two hard plots.",
+     "do": [
+      {
+       "op": "show",
+       "target": "big"
+      },
+      {
+       "op": "show",
+       "target": "tiny"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

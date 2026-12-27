@@ -1,0 +1,30 @@
+PART Queues | Serve people in arrival order
+SCENE The morning rush | 1:4-5
+table t: Arrived | Customer
+| 7:01 | Omar
+| 7:02 | Lina
+callout c key: First in, first out
+graph g:
+Arrive -> Wait: joins
+Wait -> Served
+work w:
+- $n = 2$ ~ $= 1 + 1$
+- wait: $t ~ u$ ~ \text{a ~ b}
+- $x$ ~ $- 3$ ~ $\times 4$
+RIGHT
+bar b:
+- time | wait 0 2 | served 2 5
+SAY {t} People line up, e.g. at a shop. {t.1} Omar first, {t.2} then Lina.
+SAY {g.1} People arrive and wait. {g.2} Then they are served, {*t.1} Omar first. That is {c} a queue.
+SAY {w.1} Count them. {w.2.1} Then time it. {!w.2.1} {w.2} All of it. {b.1} Look here, {b.1.2} served. {*b.1.2} {w.3}
+SAY How long did Lina wait?
+TRY how long Lina waited
+SAY Her plates sit in a pile and she takes the top one. Is the pile a queue?
+ASK choice: Is the pile of plates a queue?
+* No, newest leaves first
+- Yes
+WHY The last plate in is the first out.
+EXAM q1 a | Which leaves a queue first?
+WHY The one that waited longest.
+SKIP Priority queues | Not asked
+END

@@ -1,0 +1,1887 @@
+{
+ "id": "simplex",
+ "title": "The simplex method, one full iteration",
+ "warnings": [],
+ "scenes": [
+  {
+   "id": "story",
+   "title": "A tiny workshop",
+   "layout": "single",
+   "items": [
+    {
+     "id": "hook",
+     "type": "text",
+     "slot": "main",
+     "text": "What should this workshop build today?",
+     "style": "title"
+    },
+    {
+     "id": "res",
+     "type": "table",
+     "slot": "main",
+     "columns": [
+      "One item",
+      "Carpentry hours",
+      "Painting hours",
+      "Profit"
+     ],
+     "rows": [
+      [
+       "Table",
+       "2",
+       "1",
+       "5"
+      ],
+      [
+       "Chair",
+       "1",
+       "2",
+       "2"
+      ],
+      [
+       "We have",
+       "8",
+       "10",
+       "most!"
+      ]
+     ]
+    },
+    {
+     "id": "goal",
+     "type": "callout",
+     "slot": "main",
+     "tone": "example",
+     "text": "Choose how many tables and chairs to make, so that profit is as large as possible."
+    }
+   ],
+   "steps": [
+    {
+     "id": "story-1",
+     "say": "Imagine a tiny workshop. It makes only two things, tables and chairs, and every morning it has to decide how many of each.",
+     "do": [
+      {
+       "op": "show",
+       "target": "hook"
+      },
+      {
+       "op": "show",
+       "target": "res",
+       "at": 0.45,
+       "blank": true
+      },
+      {
+       "op": "fill",
+       "target": "res/r1c1",
+       "at": 0.6
+      },
+      {
+       "op": "fill",
+       "target": "res/r2c1",
+       "at": 0.75
+      }
+     ],
+     "audio": "audio/bd7baed01d7e5d48808d12cf.mp3",
+     "duration": 8.955
+    },
+    {
+     "id": "story-2",
+     "say": "A table takes two hours of carpentry and one hour of painting, and earns five.",
+     "do": [
+      {
+       "op": "mark",
+       "target": "res/r1",
+       "tone": "focus"
+      },
+      {
+       "op": "fill",
+       "target": "res/r1c2",
+       "at": 0.15
+      },
+      {
+       "op": "fill",
+       "target": "res/r1c3",
+       "at": 0.45
+      },
+      {
+       "op": "fill",
+       "target": "res/r1c4",
+       "at": 0.8
+      }
+     ],
+     "audio": "audio/1126824776a4f4c319b5329d.mp3",
+     "duration": 5.248
+    },
+    {
+     "id": "story-3",
+     "say": "A chair takes one hour of carpentry and two hours of painting, and earns two.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "res/r1"
+      },
+      {
+       "op": "mark",
+       "target": "res/r2",
+       "tone": "focus"
+      },
+      {
+       "op": "fill",
+       "target": "res/r2c2",
+       "at": 0.15
+      },
+      {
+       "op": "fill",
+       "target": "res/r2c3",
+       "at": 0.45
+      },
+      {
+       "op": "fill",
+       "target": "res/r2c4",
+       "at": 0.8
+      }
+     ],
+     "audio": "audio/f568958dc3d912021f15f62c.mp3",
+     "duration": 5.205
+    },
+    {
+     "id": "story-4",
+     "say": "But time runs out. We only have eight hours of carpentry and ten hours of painting. We want the most profit.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "res/r2"
+      },
+      {
+       "op": "mark",
+       "target": "res/r3",
+       "tone": "focus"
+      },
+      {
+       "op": "fill",
+       "target": "res/r3c1"
+      },
+      {
+       "op": "fill",
+       "target": "res/r3c2",
+       "at": 0.3
+      },
+      {
+       "op": "fill",
+       "target": "res/r3c3",
+       "at": 0.55
+      },
+      {
+       "op": "fill",
+       "target": "res/r3c4",
+       "at": 0.8
+      },
+      {
+       "op": "show",
+       "target": "goal",
+       "at": 0.8
+      }
+     ],
+     "audio": "audio/f7562f66e4d67fdac4eb6cc0.mp3",
+     "duration": 7.36
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "title": "Turning the story into maths",
+   "layout": "split",
+   "items": [
+    {
+     "id": "words",
+     "type": "list",
+     "slot": "main",
+     "entries": [
+      "$x$ is the number of tables",
+      "$y$ is the number of chairs",
+      "Both can never be negative"
+     ]
+    },
+    {
+     "id": "obj",
+     "type": "math",
+     "slot": "side",
+     "tex": "\\max\\; Z = 5x + 2y"
+    },
+    {
+     "id": "c1",
+     "type": "math",
+     "slot": "side",
+     "tex": "2x + y \\le 8"
+    },
+    {
+     "id": "c2",
+     "type": "math",
+     "slot": "side",
+     "tex": "x + 2y \\le 10"
+    }
+   ],
+   "steps": [
+    {
+     "id": "model-1",
+     "say": "First we name what we are choosing. Call the number of tables x, and the number of chairs y.",
+     "do": [
+      {
+       "op": "show",
+       "target": "words/1",
+       "at": 0.4
+      },
+      {
+       "op": "show",
+       "target": "words/2",
+       "at": 0.7
+      }
+     ],
+     "audio": "audio/32e3490001b5050c43129b86.mp3",
+     "duration": 5.781
+    },
+    {
+     "id": "model-2",
+     "say": "Profit is five for every table plus two for every chair. That is what we want to make big.",
+     "do": [
+      {
+       "op": "show",
+       "target": "obj",
+       "at": 0.2
+      },
+      {
+       "op": "mark",
+       "target": "obj",
+       "tone": "focus",
+       "at": 0.2
+      }
+     ],
+     "audio": "audio/40abed3db2757264eabd9353.mp3",
+     "duration": 6.165
+    },
+    {
+     "id": "model-3",
+     "say": "Carpentry gives the first limit. Two hours per table and one per chair, never more than eight.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "obj"
+      },
+      {
+       "op": "show",
+       "target": "c1",
+       "at": 0.3
+      }
+     ],
+     "audio": "audio/10633e46514c4e00f159a8ea.mp3",
+     "duration": 6.315
+    },
+    {
+     "id": "model-4",
+     "say": "Painting gives the second limit, up to ten hours. And we cannot build a negative chair.",
+     "do": [
+      {
+       "op": "show",
+       "target": "c2",
+       "at": 0.2
+      },
+      {
+       "op": "show",
+       "target": "words/3",
+       "at": 0.65
+      }
+     ],
+     "audio": "audio/e7bff0cad66aa63970ada1e6.mp3",
+     "duration": 6.101
+    }
+   ]
+  },
+  {
+   "id": "region",
+   "title": "Where are we allowed to go?",
+   "layout": "split",
+   "items": [
+    {
+     "id": "g",
+     "type": "plot",
+     "slot": "main",
+     "xLabel": "tables, x",
+     "yLabel": "chairs, y",
+     "xRange": [
+      0,
+      10
+     ],
+     "yRange": [
+      0,
+      9
+     ],
+     "series": [
+      {
+       "id": "region",
+       "kind": "area",
+       "label": "What the workshop can do",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         4,
+         0
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         0,
+         5
+        ]
+       ]
+      },
+      {
+       "id": "wood",
+       "kind": "line",
+       "label": "Carpentry: $2x+y=8$",
+       "points": [
+        [
+         0,
+         8
+        ],
+        [
+         4,
+         0
+        ]
+       ]
+      },
+      {
+       "id": "paint",
+       "kind": "line",
+       "label": "Painting: $x+2y=10$",
+       "points": [
+        [
+         0,
+         5
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      },
+      {
+       "id": "o",
+       "kind": "points",
+       "label": "Make nothing",
+       "points": [
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "id": "a",
+       "kind": "points",
+       "label": "A (4, 0)",
+       "points": [
+        [
+         4,
+         0
+        ]
+       ]
+      },
+      {
+       "id": "b",
+       "kind": "points",
+       "label": "B (2, 4)",
+       "points": [
+        [
+         2,
+         4
+        ]
+       ]
+      },
+      {
+       "id": "c",
+       "kind": "points",
+       "label": "C (0, 5)",
+       "points": [
+        [
+         0,
+         5
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "corners",
+     "type": "table",
+     "slot": "side",
+     "columns": [
+      "Corner",
+      "Profit $Z$"
+     ],
+     "rows": [
+      [
+       "(0, 0)",
+       "0"
+      ],
+      [
+       "A (4, 0)",
+       "20"
+      ],
+      [
+       "B (2, 4)",
+       "18"
+      ],
+      [
+       "C (0, 5)",
+       "10"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "region-1",
+     "say": "Draw it. Along the bottom we count tables, and up the side we count chairs.",
+     "do": [
+      {
+       "op": "show",
+       "target": "g"
+      }
+     ],
+     "audio": "audio/2aac23cce1283940c56b05ba.mp3",
+     "duration": 5.125
+    },
+    {
+     "id": "region-2",
+     "say": "This line is where carpentry is completely used up.",
+     "do": [
+      {
+       "op": "show",
+       "target": "g/wood",
+       "at": 0.1
+      }
+     ],
+     "audio": "audio/0537c74ee2793052ab0274d4.mp3",
+     "duration": 3.52
+    },
+    {
+     "id": "region-3",
+     "say": "And this one is where painting is completely used up.",
+     "do": [
+      {
+       "op": "show",
+       "target": "g/paint",
+       "at": 0.1
+      }
+     ],
+     "audio": "audio/8b1e6e03e924b3243d692954.mp3",
+     "duration": 3.115
+    },
+    {
+     "id": "region-4",
+     "say": "Everything under both lines is possible. We call this shape the feasible region.",
+     "do": [
+      {
+       "op": "show",
+       "target": "g/region",
+       "at": 0.2
+      }
+     ],
+     "audio": "audio/c48c047aaf0371977cdee279.mp3",
+     "duration": 5.12
+    },
+    {
+     "id": "region-5",
+     "say": "The best plan always sits at a corner. So let us check the four corners one by one.",
+     "do": [
+      {
+       "op": "show",
+       "target": "corners",
+       "blank": true
+      },
+      {
+       "op": "show",
+       "target": "g/o",
+       "at": 0.5
+      },
+      {
+       "op": "fill",
+       "target": "corners/r1c1",
+       "at": 0.55
+      },
+      {
+       "op": "fill",
+       "target": "corners/r1c2",
+       "at": 0.8
+      }
+     ],
+     "audio": "audio/079b6f35fa7fada6a88c3ba5.mp3",
+     "duration": 5.653
+    },
+    {
+     "id": "region-6",
+     "say": "Corner A, four tables and no chairs, earns twenty.",
+     "do": [
+      {
+       "op": "show",
+       "target": "g/a"
+      },
+      {
+       "op": "mark",
+       "target": "g/a",
+       "tone": "focus"
+      },
+      {
+       "op": "fill",
+       "target": "corners/r2c1"
+      },
+      {
+       "op": "fill",
+       "target": "corners/r2c2",
+       "at": 0.6
+      }
+     ],
+     "audio": "audio/1d880ecaafdf4d2e24da701e.mp3",
+     "duration": 3.792
+    },
+    {
+     "id": "region-7",
+     "say": "Corner B earns eighteen, and corner C only ten.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "g/a"
+      },
+      {
+       "op": "show",
+       "target": "g/b"
+      },
+      {
+       "op": "fill",
+       "target": "corners/r3c1"
+      },
+      {
+       "op": "fill",
+       "target": "corners/r3c2",
+       "at": 0.3
+      },
+      {
+       "op": "show",
+       "target": "g/c",
+       "at": 0.5
+      },
+      {
+       "op": "fill",
+       "target": "corners/r4c1",
+       "at": 0.55
+      },
+      {
+       "op": "fill",
+       "target": "corners/r4c2",
+       "at": 0.8
+      }
+     ],
+     "audio": "audio/c9007b87b7e1eecc114a1d4b.mp3",
+     "duration": 3.541
+    },
+    {
+     "id": "region-8",
+     "say": "So, corner A, wins. Simplex finds that corner without drawing anything, which matters when there are fifty variables.",
+     "do": [
+      {
+       "op": "mark",
+       "target": "g/a",
+       "tone": "good"
+      },
+      {
+       "op": "mark",
+       "target": "corners/r2",
+       "tone": "good"
+      }
+     ],
+     "audio": "audio/ecb1434926438fe3c8f826a2.mp3",
+     "duration": 8.323
+    }
+   ]
+  },
+  {
+   "id": "slack",
+   "title": "Give the leftovers a name",
+   "layout": "split",
+   "items": [
+    {
+     "id": "eq",
+     "type": "list",
+     "slot": "main",
+     "entries": [
+      "$2x + y + s_1 = 8$",
+      "$x + 2y + s_2 = 10$",
+      "$Z - 5x - 2y = 0$"
+     ]
+    },
+    {
+     "id": "slk",
+     "type": "callout",
+     "slot": "side",
+     "tone": "key",
+     "text": "A slack variable counts the hours you did not use."
+    },
+    {
+     "id": "start",
+     "type": "text",
+     "slot": "side",
+     "text": "Start at (0, 0): $s_1 = 8$, $s_2 = 10$, $Z = 0$",
+     "style": "normal"
+    }
+   ],
+   "steps": [
+    {
+     "id": "slack-1",
+     "say": "Simplex wants equals signs, not less than. So we add the unused carpentry hours as s one.",
+     "do": [
+      {
+       "op": "show",
+       "target": "eq/1",
+       "at": 0.4
+      },
+      {
+       "op": "show",
+       "target": "slk",
+       "at": 0.7
+      }
+     ],
+     "audio": "audio/86684226cdd4939f89b066a2.mp3",
+     "duration": 6.656
+    },
+    {
+     "id": "slack-2",
+     "say": "Do the same for painting with s two.",
+     "do": [
+      {
+       "op": "show",
+       "target": "eq/2",
+       "at": 0.2
+      }
+     ],
+     "audio": "audio/45f3d0595942c953faacebbc.mp3",
+     "duration": 2.432
+    },
+    {
+     "id": "slack-3",
+     "say": "And move everything in the profit equation to the left. Notice the signs turn negative.",
+     "do": [
+      {
+       "op": "show",
+       "target": "eq/3",
+       "at": 0.3
+      },
+      {
+       "op": "mark",
+       "target": "eq/3",
+       "tone": "focus",
+       "at": 0.5
+      }
+     ],
+     "audio": "audio/a1f29091ff5227469ad909ee.mp3",
+     "duration": 5.611
+    },
+    {
+     "id": "slack-4",
+     "say": "We start by building nothing. All the hours are left over, and the profit is zero.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "eq"
+      },
+      {
+       "op": "show",
+       "target": "start",
+       "at": 0.3
+      }
+     ],
+     "audio": "audio/2c398702b5026411592e158f.mp3",
+     "duration": 5.504
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Build the first tableau",
+   "layout": "single",
+   "items": [
+    {
+     "id": "eqs",
+     "type": "math",
+     "slot": "main",
+     "tex": "2x+y+s_1=8 \\qquad x+2y+s_2=10 \\qquad Z-5x-2y=0"
+    },
+    {
+     "id": "t0",
+     "type": "table",
+     "slot": "main",
+     "columns": [
+      "Basis",
+      "$x$",
+      "$y$",
+      "$s_1$",
+      "$s_2$",
+      "RHS"
+     ],
+     "rows": [
+      [
+       "$s_1$",
+       "2",
+       "1",
+       "1",
+       "0",
+       "8"
+      ],
+      [
+       "$s_2$",
+       "1",
+       "2",
+       "0",
+       "1",
+       "10"
+      ],
+      [
+       "$Z$",
+       "-5",
+       "-2",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "build-1",
+     "say": "A tableau is just those three equations with the letters moved to the top. Here is the empty frame.",
+     "do": [
+      {
+       "op": "show",
+       "target": "eqs"
+      },
+      {
+       "op": "show",
+       "target": "t0",
+       "at": 0.5,
+       "blank": true
+      }
+     ],
+     "audio": "audio/bfe00575a4483a36e03066cb.mp3",
+     "duration": 6.571
+    },
+    {
+     "id": "build-2",
+     "say": "Carpentry goes in the first row. Its basic variable is s one, then two, one, one, zero, and eight.",
+     "do": [
+      {
+       "op": "mark",
+       "target": "t0/r1",
+       "tone": "focus"
+      },
+      {
+       "op": "fill",
+       "target": "t0/r1c1",
+       "at": 0
+      },
+      {
+       "op": "fill",
+       "target": "t0/r1c2",
+       "at": 0.14
+      },
+      {
+       "op": "fill",
+       "target": "t0/r1c3",
+       "at": 0.28
+      },
+      {
+       "op": "fill",
+       "target": "t0/r1c4",
+       "at": 0.42
+      },
+      {
+       "op": "fill",
+       "target": "t0/r1c5",
+       "at": 0.57
+      },
+      {
+       "op": "fill",
+       "target": "t0/r1c6",
+       "at": 0.71
+      }
+     ],
+     "audio": "audio/5520e92416f2f543ac5c46df.mp3",
+     "duration": 7.886
+    },
+    {
+     "id": "build-3",
+     "say": "Painting goes in the second row. s two, then one, two, zero, one, and ten.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "t0/r1"
+      },
+      {
+       "op": "mark",
+       "target": "t0/r2",
+       "tone": "focus"
+      },
+      {
+       "op": "fill",
+       "target": "t0/r2c1",
+       "at": 0
+      },
+      {
+       "op": "fill",
+       "target": "t0/r2c2",
+       "at": 0.14
+      },
+      {
+       "op": "fill",
+       "target": "t0/r2c3",
+       "at": 0.28
+      },
+      {
+       "op": "fill",
+       "target": "t0/r2c4",
+       "at": 0.42
+      },
+      {
+       "op": "fill",
+       "target": "t0/r2c5",
+       "at": 0.57
+      },
+      {
+       "op": "fill",
+       "target": "t0/r2c6",
+       "at": 0.71
+      }
+     ],
+     "audio": "audio/b5a4a2854d9de5aff019e6c9.mp3",
+     "duration": 5.523
+    },
+    {
+     "id": "build-4",
+     "say": "The last row is profit, with the flipped signs. Minus five, minus two, and then zeros.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "t0/r2"
+      },
+      {
+       "op": "mark",
+       "target": "t0/r3",
+       "tone": "focus"
+      },
+      {
+       "op": "fill",
+       "target": "t0/r3c1",
+       "at": 0
+      },
+      {
+       "op": "fill",
+       "target": "t0/r3c2",
+       "at": 0.14
+      },
+      {
+       "op": "fill",
+       "target": "t0/r3c3",
+       "at": 0.28
+      },
+      {
+       "op": "fill",
+       "target": "t0/r3c4",
+       "at": 0.42
+      },
+      {
+       "op": "fill",
+       "target": "t0/r3c5",
+       "at": 0.57
+      },
+      {
+       "op": "fill",
+       "target": "t0/r3c6",
+       "at": 0.71
+      }
+     ],
+     "audio": "audio/2af47a35fc35d764ec4e51c9.mp3",
+     "duration": 6.236
+    },
+    {
+     "id": "build-5",
+     "say": "Read it like this. The first column says who is switched on right now, and the last column says how much.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "t0/r3"
+      },
+      {
+       "op": "mark",
+       "target": "t0/c1",
+       "tone": "focus"
+      },
+      {
+       "op": "mark",
+       "target": "t0/c6",
+       "tone": "focus",
+       "at": 0.55
+      }
+     ],
+     "audio": "audio/18c8dc1006401f7b354e53c5.mp3",
+     "duration": 7.002
+    }
+   ]
+  },
+  {
+   "id": "enter",
+   "title": "Who enters the basis?",
+   "layout": "split",
+   "items": [
+    {
+     "id": "t",
+     "type": "table",
+     "slot": "main",
+     "columns": [
+      "Basis",
+      "$x$",
+      "$y$",
+      "$s_1$",
+      "$s_2$",
+      "RHS"
+     ],
+     "rows": [
+      [
+       "$s_1$",
+       "2",
+       "1",
+       "1",
+       "0",
+       "8"
+      ],
+      [
+       "$s_2$",
+       "1",
+       "2",
+       "0",
+       "1",
+       "10"
+      ],
+      [
+       "$Z$",
+       "-5",
+       "-2",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    },
+    {
+     "id": "rule",
+     "type": "callout",
+     "slot": "side",
+     "tone": "key",
+     "text": "Pick the most negative number in the $Z$ row."
+    },
+    {
+     "id": "why",
+     "type": "text",
+     "slot": "side",
+     "text": "$x$ raises profit by 5 per unit, $y$ only by 2.",
+     "style": "note"
+    }
+   ],
+   "steps": [
+    {
+     "id": "enter-1",
+     "say": "Now we improve. Which variable should we switch on? Look only at the bottom row.",
+     "do": [
+      {
+       "op": "show",
+       "target": "t"
+      },
+      {
+       "op": "mark",
+       "target": "t/r3",
+       "tone": "focus",
+       "at": 0.6
+      }
+     ],
+     "ask": {
+      "kind": "choice",
+      "question": "Which variable should enter the basis?",
+      "options": [
+       "$x$",
+       "$y$",
+       "$s_1$"
+      ],
+      "correct": 0,
+      "exam": false,
+      "answerFromSource": false,
+      "why": "x enters, because minus five is the most negative number in the profit row. Each table adds five."
+     },
+     "audio": "audio/230aa00e2319d99b77cef83f.mp3",
+     "duration": 5.461,
+     "whyAudio": "audio/29f00aca7ae8ce26db381063.mp3",
+     "whyDuration": 7.4
+    },
+    {
+     "id": "enter-2",
+     "say": "So x enters. Its column is called the pivot column.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "t/r3"
+      },
+      {
+       "op": "show",
+       "target": "rule"
+      },
+      {
+       "op": "mark",
+       "target": "t/c2",
+       "tone": "focus"
+      },
+      {
+       "op": "show",
+       "target": "why",
+       "at": 0.6
+      }
+     ],
+     "audio": "audio/876f728aa20c7b32131b1b62.mp3",
+     "duration": 3.861
+    }
+   ]
+  },
+  {
+   "id": "ratio",
+   "title": "Who leaves? The ratio test",
+   "layout": "split",
+   "items": [
+    {
+     "id": "t",
+     "type": "table",
+     "slot": "main",
+     "columns": [
+      "Basis",
+      "$x$",
+      "$y$",
+      "$s_1$",
+      "$s_2$",
+      "RHS"
+     ],
+     "rows": [
+      [
+       "$s_1$",
+       "2",
+       "1",
+       "1",
+       "0",
+       "8"
+      ],
+      [
+       "$s_2$",
+       "1",
+       "2",
+       "0",
+       "1",
+       "10"
+      ],
+      [
+       "$Z$",
+       "-5",
+       "-2",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    },
+    {
+     "id": "r",
+     "type": "table",
+     "slot": "side",
+     "columns": [
+      "Row",
+      "RHS ÷ pivot column"
+     ],
+     "rows": [
+      [
+       "$s_1$",
+       "$8 \\div 2 = 4$"
+      ],
+      [
+       "$s_2$",
+       "$10 \\div 1 = 10$"
+      ]
+     ]
+    },
+    {
+     "id": "rule",
+     "type": "callout",
+     "slot": "side",
+     "tone": "warning",
+     "text": "Take the smallest ratio. Skip zero or negative entries."
+    }
+   ],
+   "steps": [
+    {
+     "id": "ratio-1",
+     "say": "We push x up. But how far can we go before some resource runs out?",
+     "do": [
+      {
+       "op": "show",
+       "target": "t"
+      },
+      {
+       "op": "mark",
+       "target": "t/c2",
+       "tone": "focus"
+      }
+     ],
+     "audio": "audio/dc5adb84872b239c044a0f23.mp3",
+     "duration": 4.926
+    },
+    {
+     "id": "ratio-2",
+     "say": "Carpentry has eight hours and each table eats two. So at most four tables.",
+     "do": [
+      {
+       "op": "show",
+       "target": "r",
+       "blank": true
+      },
+      {
+       "op": "mark",
+       "target": "t/r1c2",
+       "tone": "focus",
+       "at": 0.4
+      },
+      {
+       "op": "mark",
+       "target": "t/r1c6",
+       "tone": "focus",
+       "at": 0.2
+      },
+      {
+       "op": "fill",
+       "target": "r/r1c1"
+      },
+      {
+       "op": "fill",
+       "target": "r/r1c2",
+       "at": 0.6
+      }
+     ],
+     "audio": "audio/45706278de67c6309bc17cbe.mp3",
+     "duration": 5.184
+    },
+    {
+     "id": "ratio-3",
+     "say": "Painting has ten hours and each table eats one. So at most ten tables.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "t/r1c2"
+      },
+      {
+       "op": "unmark",
+       "target": "t/r1c6"
+      },
+      {
+       "op": "mark",
+       "target": "t/r2c2",
+       "tone": "focus",
+       "at": 0.4
+      },
+      {
+       "op": "mark",
+       "target": "t/r2c6",
+       "tone": "focus",
+       "at": 0.2
+      },
+      {
+       "op": "fill",
+       "target": "r/r2c1"
+      },
+      {
+       "op": "fill",
+       "target": "r/r2c2",
+       "at": 0.6
+      }
+     ],
+     "audio": "audio/3ffc59e19880d02bb5b084ba.mp3",
+     "duration": 4.885
+    },
+    {
+     "id": "ratio-4",
+     "say": "Carpentry stops us first. The smallest ratio wins, so s one leaves.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "t/r2c2"
+      },
+      {
+       "op": "unmark",
+       "target": "t/r2c6"
+      },
+      {
+       "op": "show",
+       "target": "rule",
+       "at": 0.3
+      },
+      {
+       "op": "mark",
+       "target": "r/r1",
+       "tone": "good"
+      },
+      {
+       "op": "mark",
+       "target": "t/r1",
+       "tone": "focus",
+       "at": 0.5
+      },
+      {
+       "op": "mark",
+       "target": "t/r1c2",
+       "tone": "good",
+       "at": 0.7
+      }
+     ],
+     "audio": "audio/8cb8d4b06cc48a6829717955.mp3",
+     "duration": 5.308
+    }
+   ]
+  },
+  {
+   "id": "pivot",
+   "title": "Pivot: rewrite the table",
+   "layout": "split",
+   "items": [
+    {
+     "id": "old",
+     "type": "table",
+     "slot": "main",
+     "columns": [
+      "Basis",
+      "$x$",
+      "$y$",
+      "$s_1$",
+      "$s_2$",
+      "RHS"
+     ],
+     "rows": [
+      [
+       "$s_1$",
+       "2",
+       "1",
+       "1",
+       "0",
+       "8"
+      ],
+      [
+       "$s_2$",
+       "1",
+       "2",
+       "0",
+       "1",
+       "10"
+      ],
+      [
+       "$Z$",
+       "-5",
+       "-2",
+       "0",
+       "0",
+       "0"
+      ]
+     ],
+     "caption": "Before"
+    },
+    {
+     "id": "op1",
+     "type": "math",
+     "slot": "main",
+     "tex": "R_1^{new} = R_1 \\div 2"
+    },
+    {
+     "id": "new",
+     "type": "table",
+     "slot": "side",
+     "columns": [
+      "Basis",
+      "$x$",
+      "$y$",
+      "$s_1$",
+      "$s_2$",
+      "RHS"
+     ],
+     "rows": [
+      [
+       "$x$",
+       "1",
+       "0.5",
+       "0.5",
+       "0",
+       "4"
+      ],
+      [
+       "$s_2$",
+       "0",
+       "1.5",
+       "-0.5",
+       "1",
+       "6"
+      ],
+      [
+       "$Z$",
+       "0",
+       "0.5",
+       "2.5",
+       "0",
+       "20"
+      ]
+     ],
+     "caption": "After"
+    },
+    {
+     "id": "ops",
+     "type": "list",
+     "slot": "side",
+     "entries": [
+      "$R_2^{new} = R_2 - R_1^{new}$",
+      "$R_Z^{new} = R_Z + 5R_1^{new}$"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "pivot-1",
+     "say": "Keep the old table in sight, and fill a new one next to it. The pivot number is two, where the column and row cross.",
+     "do": [
+      {
+       "op": "show",
+       "target": "old"
+      },
+      {
+       "op": "show",
+       "target": "new",
+       "at": 0.3,
+       "blank": true
+      },
+      {
+       "op": "mark",
+       "target": "old/r1c2",
+       "tone": "good",
+       "at": 0.7
+      }
+     ],
+     "audio": "audio/9c7f66b7de1b8c3c255cd2f2.mp3",
+     "duration": 7.296
+    },
+    {
+     "id": "pivot-2",
+     "say": "Divide the whole pivot row by two. x now takes the place of s one. One, one half, one half, zero, four.",
+     "do": [
+      {
+       "op": "show",
+       "target": "op1"
+      },
+      {
+       "op": "mark",
+       "target": "old/r1",
+       "tone": "focus"
+      },
+      {
+       "op": "mark",
+       "target": "new/r1",
+       "tone": "focus"
+      },
+      {
+       "op": "fill",
+       "target": "new/r1c1",
+       "at": 0
+      },
+      {
+       "op": "fill",
+       "target": "new/r1c2",
+       "at": 0.14
+      },
+      {
+       "op": "fill",
+       "target": "new/r1c3",
+       "at": 0.28
+      },
+      {
+       "op": "fill",
+       "target": "new/r1c4",
+       "at": 0.42
+      },
+      {
+       "op": "fill",
+       "target": "new/r1c5",
+       "at": 0.57
+      },
+      {
+       "op": "fill",
+       "target": "new/r1c6",
+       "at": 0.71
+      }
+     ],
+     "audio": "audio/8a2082f8ed2fd5fc1f2eeba8.mp3",
+     "duration": 8.005
+    },
+    {
+     "id": "pivot-3",
+     "say": "Row two needs a zero under x. So subtract the new row one from it. We get zero, one and a half, minus one half, one, six.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "old/r1"
+      },
+      {
+       "op": "unmark",
+       "target": "new/r1"
+      },
+      {
+       "op": "mark",
+       "target": "old/r2",
+       "tone": "focus"
+      },
+      {
+       "op": "mark",
+       "target": "new/r2",
+       "tone": "focus"
+      },
+      {
+       "op": "show",
+       "target": "ops/1"
+      },
+      {
+       "op": "fill",
+       "target": "new/r2c1",
+       "at": 0
+      },
+      {
+       "op": "fill",
+       "target": "new/r2c2",
+       "at": 0.14
+      },
+      {
+       "op": "fill",
+       "target": "new/r2c3",
+       "at": 0.28
+      },
+      {
+       "op": "fill",
+       "target": "new/r2c4",
+       "at": 0.42
+      },
+      {
+       "op": "fill",
+       "target": "new/r2c5",
+       "at": 0.57
+      },
+      {
+       "op": "fill",
+       "target": "new/r2c6",
+       "at": 0.71
+      }
+     ],
+     "audio": "audio/a7e9eec294733a4cbe9b060a.mp3",
+     "duration": 9.047
+    },
+    {
+     "id": "pivot-4",
+     "say": "The profit row needs a zero too. Add five times the new row one. We get zero, one half, two and a half, zero, and twenty.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "old/r2"
+      },
+      {
+       "op": "unmark",
+       "target": "new/r2"
+      },
+      {
+       "op": "mark",
+       "target": "old/r3",
+       "tone": "focus"
+      },
+      {
+       "op": "mark",
+       "target": "new/r3",
+       "tone": "focus"
+      },
+      {
+       "op": "show",
+       "target": "ops/2"
+      },
+      {
+       "op": "fill",
+       "target": "new/r3c1",
+       "at": 0
+      },
+      {
+       "op": "fill",
+       "target": "new/r3c2",
+       "at": 0.14
+      },
+      {
+       "op": "fill",
+       "target": "new/r3c3",
+       "at": 0.28
+      },
+      {
+       "op": "fill",
+       "target": "new/r3c4",
+       "at": 0.42
+      },
+      {
+       "op": "fill",
+       "target": "new/r3c5",
+       "at": 0.57
+      },
+      {
+       "op": "fill",
+       "target": "new/r3c6",
+       "at": 0.71
+      }
+     ],
+     "audio": "audio/f1c4d244d23b1c388213ed38.mp3",
+     "duration": 9.149
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "title": "Read the answer",
+   "layout": "split",
+   "items": [
+    {
+     "id": "t",
+     "type": "table",
+     "slot": "main",
+     "columns": [
+      "Basis",
+      "$x$",
+      "$y$",
+      "$s_1$",
+      "$s_2$",
+      "RHS"
+     ],
+     "rows": [
+      [
+       "$x$",
+       "1",
+       "0.5",
+       "0.5",
+       "0",
+       "4"
+      ],
+      [
+       "$s_2$",
+       "0",
+       "1.5",
+       "-0.5",
+       "1",
+       "6"
+      ],
+      [
+       "$Z$",
+       "0",
+       "0.5",
+       "2.5",
+       "0",
+       "20"
+      ]
+     ]
+    },
+    {
+     "id": "stop",
+     "type": "callout",
+     "slot": "main",
+     "tone": "key",
+     "text": "No negative numbers left in the $Z$ row means stop."
+    },
+    {
+     "id": "g",
+     "type": "plot",
+     "slot": "side",
+     "xLabel": "tables, x",
+     "yLabel": "chairs, y",
+     "xRange": [
+      0,
+      10
+     ],
+     "yRange": [
+      0,
+      9
+     ],
+     "series": [
+      {
+       "id": "region",
+       "kind": "area",
+       "label": "What the workshop can do",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         4,
+         0
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         0,
+         5
+        ]
+       ]
+      },
+      {
+       "id": "wood",
+       "kind": "line",
+       "label": "Carpentry: $2x+y=8$",
+       "points": [
+        [
+         0,
+         8
+        ],
+        [
+         4,
+         0
+        ]
+       ]
+      },
+      {
+       "id": "paint",
+       "kind": "line",
+       "label": "Painting: $x+2y=10$",
+       "points": [
+        [
+         0,
+         5
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      },
+      {
+       "id": "o",
+       "kind": "points",
+       "label": "Make nothing",
+       "points": [
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "id": "a",
+       "kind": "points",
+       "label": "A (4, 0)",
+       "points": [
+        [
+         4,
+         0
+        ]
+       ]
+      },
+      {
+       "id": "b",
+       "kind": "points",
+       "label": "B (2, 4)",
+       "points": [
+        [
+         2,
+         4
+        ]
+       ]
+      },
+      {
+       "id": "c",
+       "kind": "points",
+       "label": "C (0, 5)",
+       "points": [
+        [
+         0,
+         5
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "read-1",
+     "say": "Check the profit row. Is anything still negative?",
+     "do": [
+      {
+       "op": "show",
+       "target": "t"
+      },
+      {
+       "op": "mark",
+       "target": "t/r3",
+       "tone": "focus"
+      }
+     ],
+     "audio": "audio/b44456b6ed3c24d7896b2737.mp3",
+     "duration": 3.435
+    },
+    {
+     "id": "read-2",
+     "say": "Nothing is. So no variable can raise the profit any more. We are at the best point.",
+     "do": [
+      {
+       "op": "show",
+       "target": "stop"
+      },
+      {
+       "op": "mark",
+       "target": "t/r3",
+       "tone": "good"
+      }
+     ],
+     "audio": "audio/74e84332401be44999089446.mp3",
+     "duration": 5.803
+    },
+    {
+     "id": "read-3",
+     "say": "Read the last column. x is four, s two is six, and Z is twenty.",
+     "do": [
+      {
+       "op": "unmark",
+       "target": "t/r3"
+      },
+      {
+       "op": "mark",
+       "target": "t/r1c6",
+       "tone": "good"
+      },
+      {
+       "op": "mark",
+       "target": "t/r2c6",
+       "tone": "focus",
+       "at": 0.35
+      },
+      {
+       "op": "mark",
+       "target": "t/r3c6",
+       "tone": "good",
+       "at": 0.7
+      }
+     ],
+     "audio": "audio/01da786c3b9e7f57ade5e05c.mp3",
+     "duration": 4.775
+    },
+    {
+     "id": "read-4",
+     "say": "y is not in the basis, so it is zero. Build four tables and no chairs. That is exactly corner A, from our picture.",
+     "do": [
+      {
+       "op": "show",
+       "target": "g"
+      },
+      {
+       "op": "show",
+       "target": "g/region"
+      },
+      {
+       "op": "show",
+       "target": "g/wood"
+      },
+      {
+       "op": "show",
+       "target": "g/paint"
+      },
+      {
+       "op": "show",
+       "target": "g/o"
+      },
+      {
+       "op": "show",
+       "target": "g/a",
+       "at": 0.6
+      },
+      {
+       "op": "mark",
+       "target": "g/a",
+       "tone": "good",
+       "at": 0.6
+      }
+     ],
+     "audio": "audio/9bd1099b9268bec2144742d5.mp3",
+     "duration": 8.5
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "Your exam question",
+   "layout": "single",
+   "items": [
+    {
+     "id": "q",
+     "type": "callout",
+     "slot": "main",
+     "tone": "exam",
+     "text": "Same method, new numbers. Try it on paper before you reveal."
+    },
+    {
+     "id": "p",
+     "type": "math",
+     "slot": "main",
+     "tex": "\\max Z = 3x+2y \\quad \\text{s.t.}\\;\\; x+y\\le 4,\\;\\; x+3y\\le 6,\\;\\; x,y\\ge 0"
+    }
+   ],
+   "steps": [
+    {
+     "id": "exam-1",
+     "say": "Here is one from a past exam. Do one simplex iteration yourself, then check your answer.",
+     "do": [
+      {
+       "op": "show",
+       "target": "q"
+      },
+      {
+       "op": "show",
+       "target": "p",
+       "at": 0.3
+      }
+     ],
+     "ask": {
+      "kind": "reveal",
+      "question": "Solve with one simplex iteration: maximise $Z=3x+2y$ with $x+y\\le 4$ and $x+3y\\le 6$.",
+      "options": [],
+      "exam": true,
+      "examId": "e1",
+      "answerFromSource": false,
+      "file": "Made-up demo exam",
+      "why": "x enters. The ratios are four and six, so s one leaves. After the pivot the profit row has no negatives, so x is 4, y is 0, and Z is 12."
+     },
+     "audio": "audio/e464d6f01860fc8cefda53d2.mp3",
+     "duration": 6.464,
+     "whyAudio": "audio/7fc515bca6a39c715f80e20c.mp3",
+     "whyDuration": 11.897
+    }
+   ]
+  }
+ ]
+}
