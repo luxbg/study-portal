@@ -16,5 +16,5 @@ test('every page picture is sent once; ranges pick their own; old sessions still
 
 test('textbook files are references, lectures are not', () => {
   for (const n of ['Multimedia Book.pdf', 'Book reference L3.pdf', 'textbook_ch2.pdf']) assert.ok(isReference(n), n);
-  for (const n of ['Lecture 01.pdf', 'Facebook case.pdf', 'Bookkeeping.pdf']) assert.ok(!isReference(n), n);
+  for (const n of ['Lecture 01.pdf', 'Facebook case.pdf', 'Bookkeeping.pdf', 'Consumer Preferences.pdf', 'Open-book exam.pdf']) assert.ok(!isReference(n), n);
 });
