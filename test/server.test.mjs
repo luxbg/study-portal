@@ -219,5 +219,6 @@ test('a textbook is never taught alone, and also goes with lectures added later'
   await start(json.id);
   const second = await until(json.id, settled);
   assert.ok(second.parts.length > first.parts.length);
-  assert.equal(second.files.find(f => f.name === 'Book.txt').kind, 'reference');
+  const book = second.files.find(f => f.name === 'Book.txt');
+  assert.deepEqual([book.kind, book.status], ['reference', 'read']);
 });
