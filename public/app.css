@@ -405,7 +405,7 @@ td.tone-bad, th.tone-bad { background-color: var(--bad-bg); outline: 4px dashed 
 .shape.tone-good :is(.box, .stroke) { stroke: var(--good) !important; stroke-width: 1.6; }
 .shape.tone-bad :is(.box, .stroke) { stroke: var(--bad) !important; stroke-width: 1.6; stroke-dasharray: 2 1; }
 .shape:is(.pointed, .tone-focus) text:not(.on-fill) { font-weight: 700; text-decoration: underline; }
-.gcell.pointed { outline: 6px solid var(--accent-line); outline-offset: 0; box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 34px 14px var(--accent); transform: scale(1.14); z-index: 1; position: relative; }
+.gcell.pointed { outline: 5px solid var(--accent-line); outline-offset: -1px; box-shadow: 0 0 14px 3px var(--accent); position: relative; }
 .gcell.gap { border-color: transparent; min-width: 24px; }
 .gcell { transition: transform .2s, box-shadow .2s; }
 .bars { display: flex; flex-direction: column; font-family: var(--hand); padding-right: 30px; }
