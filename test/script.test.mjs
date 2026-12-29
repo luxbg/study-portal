@@ -124,3 +124,18 @@ END`);
   assert.equal(d.shapes[2].id, 's4'); // line 3 was dropped, the numbering holds
   assert.ok(scene.steps[0].do.some(a => a.target === 'g/2s1'));
 });
+
+test('grid keeps minus signs and squares off; an unreadable drawing does not take the scene', () => {
+  const { parts } = parseScript(`PART P | g
+SCENE S | 1:1
+grid g: m
+-1 0 1
+- 2 3
+draw d: junk
+blob 1 2
+SAY {g} Look.
+END`);
+  const [scene] = compilePart(parts[0].scenes, 'p1');
+  assert.deepEqual(scene.items.map(i => i.type), ['grid']);
+  assert.deepEqual(scene.items[0].rows, [['-1', '0', '1'], ['2', '3', '.']]);
+});

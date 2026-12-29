@@ -401,6 +401,11 @@ td.tone-bad, th.tone-bad { background-color: var(--bad-bg); outline: 4px dashed 
 .drawing text.on-fill { fill: #fff; stroke: #000; stroke-width: 0.6px; paint-order: stroke; }
 .drawing .box { fill: var(--surface); stroke: var(--ink-2); stroke-width: 0.5; }
 .drawing .stroke { fill: none; stroke: var(--pen); stroke-width: 0.7; stroke-linecap: round; }
+.shape:is(.pointed, .tone-focus, .tone-box) :is(.box, .stroke) { stroke: var(--accent-line) !important; stroke-width: 1.6; }
+.shape.tone-good :is(.box, .stroke) { stroke: var(--good) !important; stroke-width: 1.6; }
+.shape.tone-bad :is(.box, .stroke) { stroke: var(--bad) !important; stroke-width: 1.6; stroke-dasharray: 2 1; }
+.shape:is(.pointed, .tone-focus) text:not(.on-fill) { font-weight: 700; text-decoration: underline; }
+.gcell.pointed { outline: 5px solid var(--accent-line); outline-offset: 1px; }
 .bars { display: flex; flex-direction: column; font-family: var(--hand); padding-right: 30px; }
 .brow { display: grid; grid-template-columns: var(--lw, 120px) minmax(0, 1fr); gap: 20px; }
 .blabel { align-self: end; margin-bottom: 36px; font-size: 30px; line-height: 1.3; }

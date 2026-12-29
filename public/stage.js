@@ -251,7 +251,8 @@ const BUILD = {
     el.append(item.title ? h('div', { class: 'gtitle', dir: 'auto' }, rich(item.title)) : '',
       h('div', { class: 'cells', dir: 'ltr', style: `grid-template-columns:repeat(${cols},max-content)` }, item.rows.map((row, r) => {
         const line = h('div', { class: 'grow' }, row.map((v, c) => {
-          const cell = h('span', { class: 'gcell', style: cellStyle(v) }, /^#|^\.$/.test(v) ? '' : rich(v));
+          const colour = /^#([0-9a-f]{3}){1,2}$/i.test(v);
+          const cell = h('span', { class: 'gcell', style: cellStyle(v), ...(colour && { role: 'img', 'aria-label': 'colour ' + v }) }, colour || v === '.' ? '' : rich(v));
           reg.push({ el: cell, id: item.id, keys: [`${r + 1}s${c + 1}`], needs: [String(r + 1)] });
           return pen(cell);
         }));
@@ -262,9 +263,11 @@ const BUILD = {
 
   draw(item, el, { reg, pen }) {
     const at = (name, attrs, ...kids) => h('svg:' + name, attrs, ...kids);
-    el.append(at('svg', { class: 'drawing', viewBox: '0 0 100 60', role: 'img', 'aria-label': item.alt || 'drawing' }, item.shapes.map(s => {
-      const [a, b, c, d] = s.n, paint = INK[s.color] || (/^#([0-9a-f]{3}){1,2}$/.test(s.color) ? s.color : null);
+    el.append(at('svg', { class: 'drawing', viewBox: '0 0 100 60', role: 'group', 'aria-label': item.alt || 'drawing' }, item.shapes.map(s => {
+      const [a, b, c, d] = s.n;
+      let paint = INK[s.color] || (/^#([0-9a-f]{3}){1,2}$/.test(s.color) ? s.color : null);
       const label = (x, y) => (s.label ? at('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', class: paint && s.kind !== 'text' ? 'on-fill' : '' }, s.label) : null);
+      if (/^(black|white)$/.test(s.color) && !['rect', 'circle'].includes(s.kind)) paint = null;
       const stroke = { class: 'stroke', ...(paint && { style: `stroke:${paint}` }) };
       let drawn;
       if (s.kind === 'rect') drawn = [at('rect', { x: a, y: b, width: c, height: d, rx: 1, class: 'box', ...(paint && { style: `fill:${paint}` }) }), label(a + c / 2, b + d / 2)];
