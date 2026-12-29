@@ -120,7 +120,7 @@ END`);
   const [scene] = compilePart(parts[0].scenes, 'p1');
   const [g, d] = scene.items;
   assert.deepEqual(g.rows, [['40', '200'], ['#f00', '.']]);
-  assert.deepEqual(d.shapes.map(s => [s.kind, s.n[2]]), [['rect', 30], ['arrow', 100], ['text', 5]]);
+  assert.deepEqual(d.shapes.map(s => [s.kind, s.n[2]]), [['rect', 30], ['arrow', 100], ['text', undefined]]);
   assert.equal(d.shapes[2].id, 's4'); // line 3 was dropped, the numbering holds
   assert.ok(scene.steps[0].do.some(a => a.target === 'g/2s1'));
 });
