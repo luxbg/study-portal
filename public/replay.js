@@ -2,7 +2,8 @@
 // t is the fraction of step stepIndex's narration already spoken; 1 = all its actions.
 
 export function replay(scene, stepIndex, t = 1) {
-  const s = { shown: {}, gated: {}, blank: {}, values: {}, marks: {}, point: null };
+  const s = { shown: {}, gated: {}, blank: {}, values: {}, marks: {}, points: [] };
+  let pointAt = -1;
   // a part that is revealed on its own somewhere in the scene starts hidden
   for (const step of scene.steps) for (const a of step.do || []) {
     if (a.op === 'show' && a.target.includes('/')) s.gated[a.target] = true;
@@ -26,7 +27,10 @@ export function replay(scene, stepIndex, t = 1) {
         const [r, c] = [+m[1], +m[2]];
         s.values[a.target] = a.value ?? (r ? item.rows?.[r - 1]?.[c - 1] : item.columns?.[c - 1]) ?? '';
       } else if (a.op === 'mark' && a.tone === 'point') {
-        if (i === stepIndex) s.point = a.target; // the teacher's finger: gone with the next step
+        // the teacher's fingers: everything named at the same moment, until the next thing is named or the step ends
+        if (i !== stepIndex) continue;
+        if ((a.at || 0) !== pointAt) { s.points = []; pointAt = a.at || 0; }
+        s.points.push(a.target);
       } else if (a.op === 'mark') {
         s.marks[a.target] = { tone: a.tone || 'focus', seq: ++seq };
       } else if (a.op === 'unmark') {
@@ -49,8 +53,8 @@ export function partVisible(s, id, keys) {
   return !full.some(k => s.gated[k]) || full.some(k => s.shown[k] === true);
 }
 
-export const pointedAt = (s, id, keys = [], needs = []) => s.point != null &&
-  (keys.length ? [...keys, ...needs].some(k => s.point === `${id}/${k}`) : s.point === id);
+export const pointedAt = (s, id, keys = [], needs = []) =>
+  (keys.length ? [...keys, ...needs].some(k => s.points.includes(`${id}/${k}`)) : s.points.includes(id));
 
 // latest mark wins
 export function toneOf(s, id, keys = []) {

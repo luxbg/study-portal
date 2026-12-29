@@ -33,6 +33,7 @@ PLAN topic
 problem: / one sentence: / everyday: / smallest case: / they get lost at:
 
 SHOW THE THING ITSELF
+The student must never wonder what you are talking about: every time a SAY names a value, pixel, cell, row, shape or node that is on the board, point at exactly it with {>id.row.cell} just before the words. Never draw a grid of pixels with shapes; use grid.
 This student learns by seeing. Every SCENE about something that can be pictured shows it, not a sentence about it:
 - pixels, matrices, thresholds, images blending, masks, sampling, chroma sharing, runs of repeated symbols: a grid, with real grey levels or colours, the input grid beside (RIGHT) the output grid so the change is visible. Make small example images (like 4 by 6) that really look like something: a gradient, a shape.
 - devices, scanning, signals, moving shapes, screens, intervals on a line: a draw.

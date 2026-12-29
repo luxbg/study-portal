@@ -155,3 +155,19 @@ END`);
   assert.deepEqual(scene.items.map(i => i.id), ['g', 'g_']);
   assert.deepEqual(scene.steps[0].do.filter(a => a.op === 'show').map(a => a.target), ['g', 'g_']);
 });
+
+test('a tree is laid out as a tree and list dashes are not node names', () => {
+  const { parts } = parseScript(`PART P | g
+SCENE S | 1:1
+graph g:
+- 8 -> A: 0
+- 8 -> B: 1
+- B -> C: 0
+- B -> D: 1
+SAY {g} Look.
+END`);
+  const [scene] = compilePart(parts[0].scenes, 'p1');
+  const at = Object.fromEntries(scene.items[0].nodes.map(n => [n.label, n]));
+  assert.deepEqual(Object.keys(at).sort(), ['8', 'A', 'B', 'C', 'D']);
+  assert.ok(at.A.x === at.B.x && at.C.x > at.B.x && at.A.y < at.C.y && at.C.y < at.D.y);
+});
