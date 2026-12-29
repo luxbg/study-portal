@@ -37,7 +37,7 @@ This student learns by seeing. Every SCENE about something that can be pictured 
 - pixels, matrices, thresholds, images blending, masks, sampling, chroma sharing, runs of repeated symbols: a grid, with real grey levels or colours, the input grid beside (RIGHT) the output grid so the change is visible. Make small example images (like 4 by 6) that really look like something: a gradient, a shape.
 - devices, scanning, signals, moving shapes, screens, intervals on a line: a draw.
 - families, choices, code trees, pipelines: a graph.
-Build the picture piece by piece with cues as you talk, and point at the part you mean. A table of words is the last choice. Numbers in a grid must be computed exactly as the rule you say.
+Build the picture piece by piece with cues as you talk, and point at the part you mean. A table of words is the last choice. Numbers in a grid must be computed exactly as the rule you say. A grid taken from the material or from a question copies every row and every value exactly, never a filled-in guess.
 
 THE BOARD
 - It carries real content a student could copy as notes: headings, short written lines, formulas, calculations, small drawings, a warning in the margin. It does not repeat the spoken sentences.
