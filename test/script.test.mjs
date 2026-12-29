@@ -122,7 +122,8 @@ END`);
   assert.deepEqual(g.rows, [['40', '200'], ['#f00', '.']]);
   assert.deepEqual(d.shapes.map(s => [s.kind, s.n[2]]), [['rect', 30], ['arrow', 100], ['text', undefined]]);
   assert.equal(d.shapes[2].id, 's4'); // line 3 was dropped, the numbering holds
-  assert.ok(scene.steps[0].do.some(a => a.target === 'g/2s1'));
+  // whole from the start: no row or cell waits for a cue
+  assert.deepEqual(scene.steps[0].do.filter(a => a.op === 'show').map(a => a.target), ['g', 'd']);
 });
 
 test('grid keeps minus signs and squares off; an unreadable drawing does not take the scene', () => {
@@ -138,4 +139,19 @@ END`);
   const [scene] = compilePart(parts[0].scenes, 'p1');
   assert.deepEqual(scene.items.map(i => i.type), ['grid']);
   assert.deepEqual(scene.items[0].rows, [['-1', '0', '1'], ['2', '3', '.']]);
+});
+
+test('two pictures under one name do not lose the scene', () => {
+  const { parts } = parseScript(`PART P | g
+SCENE S | 1:1
+grid g: a
+1 2
+RIGHT
+grid g: b
+3 4
+SAY {g} Look.
+END`);
+  const [scene] = compilePart(parts[0].scenes, 'p1');
+  assert.deepEqual(scene.items.map(i => i.id), ['g', 'g_']);
+  assert.deepEqual(scene.steps[0].do.filter(a => a.op === 'show').map(a => a.target), ['g', 'g_']);
 });
