@@ -252,7 +252,7 @@ const BUILD = {
       h('div', { class: 'cells', dir: 'ltr', style: `grid-template-columns:repeat(${cols},max-content)` }, item.rows.map((row, r) => {
         const line = h('div', { class: 'grow' }, row.map((v, c) => {
           const colour = /^#([0-9a-f]{3}){1,2}$/i.test(v);
-          const cell = h('span', { class: 'gcell', style: cellStyle(v), ...(colour && { role: 'img', 'aria-label': 'colour ' + v }) }, colour || v === '.' ? '' : rich(v));
+          const cell = h('span', { class: v === '.' ? 'gcell gap' : 'gcell', style: cellStyle(v), ...(colour && { role: 'img', 'aria-label': 'colour ' + v }) }, colour || v === '.' ? '' : rich(v));
           reg.push({ el: cell, id: item.id, keys: [`${r + 1}s${c + 1}`], needs: [String(r + 1)] });
           return pen(cell);
         }));
