@@ -103,3 +103,24 @@ test('a forgotten piece waits for its neighbours instead of spoiling the answer'
   const on = i => { const s = replay(scene, i, 1); return ['1s1', '2s1', '2s2', '3s1', '4s1'].filter(k => partVisible(s, 'w', [k, k.split('s')[0]])); };
   assert.deepEqual([on(0), on(1), on(2)], [['1s1'], ['1s1', '2s1', '2s2'], ['1s1', '2s1', '2s2', '3s1', '4s1']]);
 });
+
+test('grid and draw become board graphics, and bad shapes are dropped', () => {
+  const { parts } = parseScript(`PART P | g
+SCENE S | 1:1
+grid g: Image
+40 200
+#f00 .
+draw d: a box
+rect 10 10 30 20 blue | Lamp
+arrow 0 0 999 10
+script x
+text 5 5 | last
+SAY {g.1} Look. {g.2.1} Red. {d.1} A lamp.
+END`);
+  const [scene] = compilePart(parts[0].scenes, 'p1');
+  const [g, d] = scene.items;
+  assert.deepEqual(g.rows, [['40', '200'], ['#f00', '.']]);
+  assert.deepEqual(d.shapes.map(s => [s.kind, s.n[2]]), [['rect', 30], ['arrow', 100], ['text', 5]]);
+  assert.equal(d.shapes[2].id, 's4'); // line 3 was dropped, the numbering holds
+  assert.ok(scene.steps[0].do.some(a => a.target === 'g/2s1'));
+});

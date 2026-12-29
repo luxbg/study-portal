@@ -246,6 +246,40 @@ const BUILD = {
 
   bar: buildBar,
 
+  grid(item, el, { reg, put, pen }) {
+    const cols = Math.max(...item.rows.map(r => r.length));
+    el.append(item.title ? h('div', { class: 'gtitle', dir: 'auto' }, rich(item.title)) : '',
+      h('div', { class: 'cells', dir: 'ltr', style: `grid-template-columns:repeat(${cols},max-content)` }, item.rows.map((row, r) => {
+        const line = h('div', { class: 'grow' }, row.map((v, c) => {
+          const cell = h('span', { class: 'gcell', style: cellStyle(v) }, /^#|^\.$/.test(v) ? '' : rich(v));
+          reg.push({ el: cell, id: item.id, keys: [`${r + 1}s${c + 1}`], needs: [String(r + 1)] });
+          return pen(cell);
+        }));
+        reg.push({ el: line, id: item.id, keys: [String(r + 1)] });
+        return line;
+      })));
+  },
+
+  draw(item, el, { reg, pen }) {
+    const at = (name, attrs, ...kids) => h('svg:' + name, attrs, ...kids);
+    el.append(at('svg', { class: 'drawing', viewBox: '0 0 100 60', role: 'img', 'aria-label': item.alt || 'drawing' }, item.shapes.map(s => {
+      const [a, b, c, d] = s.n, paint = INK[s.color] || (/^#([0-9a-f]{3}){1,2}$/.test(s.color) ? s.color : null);
+      const label = (x, y) => (s.label ? at('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', class: paint && s.kind !== 'text' ? 'on-fill' : '' }, s.label) : null);
+      const stroke = { class: 'stroke', ...(paint && { style: `stroke:${paint}` }) };
+      let drawn;
+      if (s.kind === 'rect') drawn = [at('rect', { x: a, y: b, width: c, height: d, rx: 1, class: 'box', ...(paint && { style: `fill:${paint}` }) }), label(a + c / 2, b + d / 2)];
+      else if (s.kind === 'circle') drawn = [at('circle', { cx: a, cy: b, r: c, class: 'box', ...(paint && { style: `fill:${paint}` }) }), label(a, b)];
+      else if (s.kind === 'text') drawn = [at('text', { x: a, y: b, 'text-anchor': 'middle', 'dominant-baseline': 'middle', ...(paint && { style: `fill:${paint}` }) }, s.label || '')];
+      else {
+        const angle = Math.atan2(d - b, c - a), tip = t => `${c - 2.4 * Math.cos(angle + t)},${d - 2.4 * Math.sin(angle + t)}`;
+        drawn = [at('line', { x1: a, y1: b, x2: c, y2: d, ...stroke }), s.kind === 'arrow' ? at('path', { d: `M${tip(0.45)}L${c},${d}L${tip(-0.45)}`, ...stroke }) : null, label((a + c) / 2, (b + d) / 2 - 2.5)];
+      }
+      const g = at('g', { class: 'shape' }, drawn);
+      reg.push({ el: g, id: item.id, keys: [s.id] });
+      return pen(g);
+    })));
+  },
+
   list(item, el, { reg, put, pen }) {
     el.append(h('ol', {}, (item.entries || []).map((e, i) => {
       const li = h('li', { dir: 'auto' }, pen(h('span', {}, put(e))));
@@ -294,6 +328,13 @@ const BUILD = {
   graph: buildGraph,
   plot: buildPlot,
 };
+
+const INK = { red: '#e5534b', green: '#3f9d5a', blue: '#3b7dd8', yellow: '#f2c230', orange: '#e8873a', purple: '#9264c9', gray: '#8a8f94', black: '#000', white: '#fff' };
+function cellStyle(v) {
+  if (/^#([0-9a-f]{3}){1,2}$/i.test(v)) return `background:${v}`;
+  if (!/^\d{1,3}$/.test(v) || +v > 255) return '';
+  return `background:rgb(${v},${v},${v});color:${+v < 130 ? '#fff' : '#000'}`;
+}
 
 /* ---------- bar: one strip per row, cut into named pieces ---------- */
 const num = v => String(+(+v).toPrecision(8));

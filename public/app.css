@@ -392,6 +392,15 @@ td.tone-bad, th.tone-bad { background-color: var(--bad-bg); outline: 4px dashed 
 .board-scene .plot svg { margin: 0; }
 .board-scene .legend { justify-content: flex-start; }
 
+.gtitle { font-family: var(--hand); margin-bottom: 6px; }
+.cells { display: inline-grid; gap: 3px; }
+.grow { display: contents; }
+.gcell { min-width: 62px; height: 62px; padding: 0 6px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--rule); border-radius: 4px; font-size: 26px; }
+.drawing { display: block; width: 100%; max-height: 420px; font-size: 3.6px; }
+.drawing text { fill: var(--ink); }
+.drawing text.on-fill { fill: #fff; stroke: #000; stroke-width: 0.6px; paint-order: stroke; }
+.drawing .box { fill: var(--surface); stroke: var(--ink-2); stroke-width: 0.5; }
+.drawing .stroke { fill: none; stroke: var(--pen); stroke-width: 0.7; stroke-linecap: round; }
 .bars { display: flex; flex-direction: column; font-family: var(--hand); padding-right: 30px; }
 .brow { display: grid; grid-template-columns: var(--lw, 120px) minmax(0, 1fr); gap: 20px; }
 .blabel { align-self: end; margin-bottom: 36px; font-size: 30px; line-height: 1.3; }

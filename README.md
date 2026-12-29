@@ -11,6 +11,7 @@ It runs on your own Mac and uses **your own Claude Code** account to write the l
 - **Reads** PDF, PowerPoint, Word, images and text, including diagrams and scanned pages.
 - **Teaches** in a fixed order that makes hard things easy to follow: the problem, the idea in plain words, a tiny example, and only then the terms and formulas. The rules come from [research on teaching](prompts/teaching-sources.md).
 - **Writes on the board as it talks.** Formulas grow piece by piece, and whatever is being explained lights up.
+- **Shows the thing itself.** Pixel grids with real shades and colours, simple drawings and trees, built up as it talks.
 - **Lets you try.** It pauses before a second example. Skip it if you want.
 - **Fills gaps from your textbook.** Put "book" or "reference" in a file's name and it is only used to explain what the slides leave unclear.
 - **Uses your past exams.** Put "exam" or "quiz" in a file's name and its questions are asked in the lesson.

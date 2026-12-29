@@ -32,6 +32,13 @@ Once, at the very top, before the first PART, write for each hard topic, in a fe
 PLAN topic
 problem: / one sentence: / everyday: / smallest case: / they get lost at:
 
+SHOW THE THING ITSELF
+This student learns by seeing. Every SCENE about something that can be pictured shows it, not a sentence about it:
+- pixels, matrices, thresholds, images blending, masks, sampling, chroma sharing, runs of repeated symbols: a grid, with real grey levels or colours, the input grid beside (RIGHT) the output grid so the change is visible. Make small example images (like 4 by 6) that really look like something: a gradient, a shape.
+- devices, scanning, signals, moving shapes, screens, intervals on a line: a draw.
+- families, choices, code trees, pipelines: a graph.
+Build the picture piece by piece with cues as you talk, and point at the part you mean. A table of words is the last choice. Numbers in a grid must be computed exactly as the rule you say.
+
 THE BOARD
 - It carries real content a student could copy as notes: headings, short written lines, formulas, calculations, small drawings, a warning in the margin. It does not repeat the spoken sentences.
 - It fills up over a whole SCENE: usually 3 to 8 items, written bit by bit in the order you talk. Start a new SCENE when the board is full or the topic turns.
@@ -51,6 +58,8 @@ graph g:                  then one line each "Request -> Analysis: label" or a l
 plot p: x label | y label then "line Name: 0,0 1,2"  (or bars, points)
 code k: language          then "> code line"
 callout c warning: short text  (tone key, warning or example; at most one per board)
+grid g: title above it    then one line per row, cells split by spaces: a number 0 to 255 is shaded as that grey level, #e33 is a block of that colour, "." is empty, any other word is written in the cell (use | between cells that have spaces). {g.2} reveals row 2, {g.2.3} its third cell  (max 10 rows, 12 columns)
+draw d: what it shows     then one shape per line on a canvas 100 wide and 60 high: "rect x y w h colour | label", "circle x y r colour | label", "arrow x1 y1 x2 y2 colour | label", "line x1 y1 x2 y2 colour", "text x y colour | words". Colours: red green blue yellow orange purple gray black white, or left out. {d.2} draws line 2  (max 24 shapes; keep labels short and apart, nothing overlapping)
 RIGHT                     items after this line go in the right half of the board
 PAUSE                     a line of its own after a SAY: two seconds of silence
 SAY one to three sentences with cues where the board changes, just before the words they go with:
