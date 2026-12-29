@@ -406,6 +406,10 @@ td.tone-bad, th.tone-bad { background-color: var(--bad-bg); outline: 4px dashed 
 .shape.tone-bad :is(.box, .stroke) { stroke: var(--bad) !important; stroke-width: 1.6; stroke-dasharray: 2 1; }
 .shape:is(.pointed, .tone-focus) text:not(.on-fill) { font-weight: 700; text-decoration: underline; }
 .gcell.pointed { outline: 5px solid var(--accent-line); outline-offset: -1px; box-shadow: 0 0 14px 3px var(--accent); position: relative; }
+.series.pointed polyline { stroke-width: 11; }
+.series.pointed circle { r: 17px; fill: var(--accent); }
+.series.pointed .point-label { fill: var(--accent); }
+.series.pointed, .series.pointed.pointed { background: none; box-shadow: none; }
 .gcell.gap { border-color: transparent; min-width: 24px; }
 .gcell { transition: transform .2s, box-shadow .2s; }
 .bars { display: flex; flex-direction: column; font-family: var(--hand); padding-right: 30px; }
