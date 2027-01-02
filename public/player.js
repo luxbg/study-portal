@@ -381,8 +381,24 @@ export function mountPlayer(root, sessionId, partId) {
     })().finally(() => { loading = null; });
     return loading;
   }
+  // the proofreader replaced boards in a chapter already on the timeline: fetch it and carry on from the same step
+  async function reloadFixed() {
+    const stale = chapters.filter(c => (session.parts.find(p => p.id === c.part.id)?.rev ?? 0) !== (c.part.rev ?? 0));
+    if (!stale.length) return;
+    const fresh = new Map();
+    for (const { part } of stale) fresh.set(part.id, { ...await api('GET', `${sid(sessionId)}/parts/${encodeURIComponent(part.id)}`), id: part.id, title: part.title });
+    if (dead) return;
+    const at = current(), parts = chapters.map(c => fresh.get(c.part.id) ?? c.part);
+    flat = []; chapters = []; total = 0;
+    parts.forEach(addPart);
+    const same = flat.findIndex(f => f.scene.id === at.scene.id && f.i === at.i);
+    const n = same >= 0 ? same : Math.max(0, flat.findIndex(f => f.scene.id === at.scene.id));
+    if (fresh.has(at.part.id)) goto(n); else { idx = n; paintChapter(); paintTime(); }
+  }
   async function onSession(s) {
     session = s;
+    await reloadFixed().catch(() => {});
+    if (dead) return;
     const added = await loadMore().catch(() => false);
     if (dead) return;
     if (added) {

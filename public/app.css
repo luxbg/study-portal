@@ -461,3 +461,4 @@ td.tone-bad, th.tone-bad { background-color: var(--bad-bg); outline: 4px dashed 
 .create textarea, .notes textarea, .explain textarea { width: 100%; resize: vertical; }
 .notes, .explain { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 16px 0; }
 .notes label, .explain label { font-weight: 600; font-size: 15px; }
+.explain[hidden] { display: none; }

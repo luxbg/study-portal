@@ -20,9 +20,10 @@ const end = (result, is_error = false) => { emit({ type: 'result', is_error, res
 
 if (mode === 'auth') end('Failed to authenticate: this login reached its time limit', true);
 else if (mode === 'hang') setInterval(() => {}, 1000);
+else if (stage === 'check' && mode === 'slowcheck') setInterval(() => {}, 1000);
 else if (stage === 'check') {
   // "sloppy": the proofreader finds a wrong board and rewrites it
-  if (mode === 'sloppy') send('PART fix | fix\nSCENE Line | 1:1\nwork w:\n- fixed\nSAY {w} Now it is right.\nEND\n');
+  if (mode === 'sloppy') send('PART fix | fix\nSCENE Line | 1:1\nFIXES p1-s1\nwork w:\n- fixed\nSAY {w} Now it is right.\nEND\n');
   else send('OK');
   end('');
 } else {

@@ -149,7 +149,8 @@ function sessionPage(id) {
   const files = h('ul', { class: 'files' });
   const [notesLabel, notes] = notesBox('notes', 'Weak spots or anything to explain specially? (optional)', { onchange: () => run(() => api('PATCH', sid(id), { notes: notes.value })) });
   const [askLabel, question] = notesBox('ask', 'Still unclear? Say what, and get one more chapter on it.', {});
-  const askForm = h('form', { class: 'explain', onsubmit: async e => {
+  // outside the redrawn lesson, or every update would take the cursor out of it
+  const askForm = h('form', { class: 'explain', hidden: true, onsubmit: async e => {
     e.preventDefault();
     if (!question.value.trim()) return question.focus();
     if (await run(() => api('POST', sid(id) + '/explain', { request: question.value }))) question.value = '';
@@ -160,7 +161,7 @@ function sessionPage(id) {
   root.replaceChildren(shell(alerts, name, err,
     h('div', { class: 'cols' },
       h('div', {}, drop, files, h('div', { class: 'notes' }, notesLabel, notes), action),
-      lesson)));
+      h('div', {}, lesson, askForm))));
 
   async function run(fn) {
     err.hidden = true;
@@ -224,6 +225,7 @@ function sessionPage(id) {
   function renderLesson() {
     const v = lessonVersion(s), list = partsIn(s, v);
     const longer = v === 'quick' ? partsIn(s, 'full').filter(p => p.status === 'ready') : [];
+    askForm.hidden = v !== 'quick' || !list.length;
     if (!list.length) return swap(lesson);
     const done = new Set(s.progress?.donePartIds || []);
     const words = { planned: 'Waiting', writing: 'Being written', voicing: 'Recording voice', error: 'Failed' };
@@ -256,7 +258,6 @@ function sessionPage(id) {
           : h('span', { class: 'button', 'aria-disabled': 'true' }, 'Not ready yet'),
         h('p', {}, h('strong', {}, min ? `${min} min` : 'Lesson'), h('small', {}, plural(list.length, 'chapter')))),
       h('ol', { class: 'chapters' }, list.map(chapter)),
-      askForm,
       percent ? h('small', { class: 'usage' }, `Making it used about ${percent}% of a 5-hour limit (estimate). Not double-checked against the slides.`) : null,
       skipped.length ? h('details', {},
         h('summary', { 'data-k': 'skipped' }, `Left out of the lesson (${skipped.length})`),

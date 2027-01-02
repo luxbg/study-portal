@@ -206,7 +206,7 @@ async function route(req, res) {
     return send(res, 200, s);
   }
   if (sub === 'explain' && m === 'POST') {
-    need(s.parts.length, 400, 'there is no lesson to add to yet');
+    need(s.parts.some(p => p.version === 'quick'), 400, 'there is no lesson to add to yet; lessons made by an old version cannot be added to');
     const request = prose((await body(req)).request ?? '', 'request');
     need(request, 400, 'say what to explain');
     need((s.explain?.length ?? 0) < 5, 409, 'five requests are already waiting');

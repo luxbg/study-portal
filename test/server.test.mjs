@@ -271,4 +271,19 @@ test('the proofreader replaces a wrong board, and its spoken line is recorded', 
   assert.equal(json.scenes.length, 1);
   assert.equal(json.scenes[0].steps[0].say, 'Now it is right.');
   assert.ok(json.scenes[0].steps[0].audio);
+  // same ids as before, so saved progress still points at it
+  assert.deepEqual([json.scenes[0].id, json.scenes[0].steps[0].id, json.rev, s.parts[0].rev, s.todo], ['p1-s1', 'p1-s1-1', 1, 1, undefined]);
+});
+
+test('a pause during the proofreading does not write the lesson twice', async () => {
+  mode('slowcheck');
+  fs.rmSync(path.join(data, 'calls.log'), { force: true });
+  const id = await newSession();
+  await start(id);
+  await until(id, () => calls().includes('check'));
+  await req('POST', `/api/sessions/${id}/pause`);
+  mode('ok');
+  await start(id);
+  const s = await until(id, settled);
+  assert.deepEqual([s.status, calls(), s.parts.length, s.parts[0].checked], ['ready', ['quick', 'check', 'check'], 1, true]);
 });
