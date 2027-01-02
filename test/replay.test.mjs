@@ -145,6 +145,9 @@ test('work pieces stay hidden while their line or themselves are still to come',
 
 test('pointing lasts until the next step', () => {
   const scene = { items: [{ id: 'w', type: 'work', lines: [['a', 'b']] }], steps: [{ do: [{ op: 'show', target: 'w' }, { op: 'mark', target: 'w/1s2', tone: 'point', at: 0.5 }] }, { do: [] }] };
-  assert.deepEqual([replay(scene, 0, 0.4).point, replay(scene, 0, 0.6).point, replay(scene, 1, 0).point], [null, 'w/1s2', null]);
+  assert.deepEqual([replay(scene, 0, 0.4).points, replay(scene, 0, 0.6).points, replay(scene, 1, 0).points], [[], ['w/1s2'], []]);
+  scene.steps[0].do.push({ op: 'mark', target: 'w/1s1', tone: 'point', at: 0.5 }, { op: 'mark', target: 'w/1', tone: 'point', at: 0.9 });
+  // named together light up together; the next name takes over
+  assert.deepEqual([replay(scene, 0, 0.6).points, replay(scene, 0, 1).points], [['w/1s2', 'w/1s1'], ['w/1']]);
   assert.equal(replay(scene, 0, 1).marks['w/1s2'], undefined);
 });

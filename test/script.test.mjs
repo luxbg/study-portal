@@ -103,3 +103,71 @@ test('a forgotten piece waits for its neighbours instead of spoiling the answer'
   const on = i => { const s = replay(scene, i, 1); return ['1s1', '2s1', '2s2', '3s1', '4s1'].filter(k => partVisible(s, 'w', [k, k.split('s')[0]])); };
   assert.deepEqual([on(0), on(1), on(2)], [['1s1'], ['1s1', '2s1', '2s2'], ['1s1', '2s1', '2s2', '3s1', '4s1']]);
 });
+
+test('grid and draw become board graphics, and bad shapes are dropped', () => {
+  const { parts } = parseScript(`PART P | g
+SCENE S | 1:1
+grid g: Image
+40 200
+#f00 .
+draw d: a box
+rect 10 10 30 20 blue | Lamp
+arrow 0 0 999 10
+script x
+text 5 5 | last
+SAY {g.1} Look. {g.2.1} Red. {d.1} A lamp.
+END`);
+  const [scene] = compilePart(parts[0].scenes, 'p1');
+  const [g, d] = scene.items;
+  assert.deepEqual(g.rows, [['40', '200'], ['#f00', '.']]);
+  assert.deepEqual(d.shapes.map(s => [s.kind, s.n[2]]), [['rect', 30], ['arrow', 100], ['text', undefined]]);
+  assert.equal(d.shapes[2].id, 's4'); // line 3 was dropped, the numbering holds
+  // whole from the start: no row or cell waits for a cue
+  assert.deepEqual(scene.steps[0].do.filter(a => a.op === 'show').map(a => a.target), ['g', 'd']);
+});
+
+test('grid keeps minus signs and squares off; an unreadable drawing does not take the scene', () => {
+  const { parts } = parseScript(`PART P | g
+SCENE S | 1:1
+grid g: m
+-1 0 1
+- 2 3
+draw d: junk
+blob 1 2
+SAY {g} Look.
+END`);
+  const [scene] = compilePart(parts[0].scenes, 'p1');
+  assert.deepEqual(scene.items.map(i => i.type), ['grid']);
+  assert.deepEqual(scene.items[0].rows, [['-1', '0', '1'], ['2', '3', '.']]);
+});
+
+test('two pictures under one name do not lose the scene', () => {
+  const { parts } = parseScript(`PART P | g
+SCENE S | 1:1
+grid g: a
+1 2
+RIGHT
+grid g: b
+3 4
+SAY {g} Look.
+END`);
+  const [scene] = compilePart(parts[0].scenes, 'p1');
+  assert.deepEqual(scene.items.map(i => i.id), ['g', 'g_']);
+  assert.deepEqual(scene.steps[0].do.filter(a => a.op === 'show').map(a => a.target), ['g', 'g_']);
+});
+
+test('a tree is laid out as a tree and list dashes are not node names', () => {
+  const { parts } = parseScript(`PART P | g
+SCENE S | 1:1
+graph g:
+- 8 -> A: 0
+- 8 -> B: 1
+- B -> C: 0
+- B -> D: 1
+SAY {g} Look.
+END`);
+  const [scene] = compilePart(parts[0].scenes, 'p1');
+  const at = Object.fromEntries(scene.items[0].nodes.map(n => [n.label, n]));
+  assert.deepEqual(Object.keys(at).sort(), ['8', 'A', 'B', 'C', 'D']);
+  assert.ok(at.A.x === at.B.x && at.C.x > at.B.x && at.A.y < at.C.y && at.C.y < at.D.y);
+});
