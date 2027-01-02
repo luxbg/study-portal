@@ -202,3 +202,23 @@ test('host, origin and path safety', async () => {
   assert.equal((await req('DELETE', `/api/sessions/${id}`)).status, 200);
   assert.ok(fs.readdirSync(path.join(data, '.trash')).some(n => n.startsWith(id))); // moved, not erased
 });
+
+test('a textbook is never taught alone, and also goes with lectures added later', async () => {
+  mode('ok');
+  const { json } = await req('POST', '/api/sessions', { body: JSON.stringify({ title: 'B' }) });
+  const put = name => req('PUT', `/api/sessions/${json.id}/files?name=${encodeURIComponent(name)}`, { body: 'A queue is first in first out.' });
+  await put('Book.txt');
+  const before = calls().length;
+  await start(json.id);
+  assert.equal((await until(json.id, settled)).status, 'error');
+  assert.equal(calls().length, before);
+  await put('one.txt');
+  await start(json.id);
+  const first = await until(json.id, settled);
+  await put('two.txt');
+  await start(json.id);
+  const second = await until(json.id, settled);
+  assert.ok(second.parts.length > first.parts.length);
+  const book = second.files.find(f => f.name === 'Book.txt');
+  assert.deepEqual([book.kind, book.status], ['reference', 'read']);
+});
