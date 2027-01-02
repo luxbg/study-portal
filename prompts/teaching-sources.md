@@ -23,6 +23,8 @@
 | Nathan, Koedinger, Alibali (2001), expert blind spot https://website.education.wisc.edu/~mnathan/Publications_files/2001_NathanEtAl_ICCS_EBS.pdf | Snippet | No symbols first | Teachers with more expertise misjudge symbols as the easy form. |
 | Glynn, Teaching with Analogies https://www.csun.edu/science/books/sourcebook/chapters/10-analogies/teaching-analogies.html | Snippet | Everyday comparison, say what matches | Badly chosen analogies confuse. |
 | Lessons from Grant Sanderson (third-party digest) https://www.antoinebuteau.com/lessons-from-grant-sanderson/ | Read | Motivation, simpler problem first, pictures before notation | Practitioner advice. |
+| Rosenshine, "Principles of Instruction" (AFT) https://www.aft.org/sites/default/files/GuidedInstruction.pdf | Snippet | New material in small steps, background knowledge first, check understanding | Classroom research summary. |
+| Sinha & Kapur (2021), Review of Educational Research https://journals.sagepub.com/doi/pdf/10.3102/00346543211019105 | Snippet | Open with the problem | 53 studies, g .36 for problem before instruction, mostly conceptual; weaker or reversed for novices on hard material, so the problem is posed and then taught, not left to struggle with. |
 
 ## Judgement calls (weak or no evidence)
 

@@ -89,9 +89,9 @@ test('one call makes the whole lesson; duplicate start is a no-op; media support
   await Promise.all([start(id), start(id), start(id)]);
   const s = await until(id, settled);
   assert.equal(s.status, 'ready', s.message);
-  assert.deepEqual(calls(), ['quick']);
+  assert.deepEqual(calls(), ['quick', 'check']);
   assert.deepEqual(s.parts.map(p => [p.version, p.status]), [['quick', 'ready']]);
-  assert.deepEqual([s.versions.quick.skipped.length, s.versions.quick.percent, s.versions.full.planned], [1, 0.5, false]);
+  assert.deepEqual([s.versions.quick.skipped.length, s.versions.quick.percent, s.versions.full.planned], [1, 1, false]);
   const part = (await req('GET', `/api/sessions/${id}/parts/p1`)).json;
   const ask = part.scenes[0].steps.find(x => x.ask?.why);
   const tried = part.scenes[0].steps.find(x => x.ask?.kind === 'try');
@@ -118,7 +118,7 @@ test('one call makes the whole lesson; duplicate start is a no-op; media support
   assert.match(full2.json.error, /one lesson/);
   assert.equal((await req('POST', `/api/sessions/${id}/start`, { body: '{"version":"quick"}' })).status, 200);
   await until(id, settled);
-  assert.deepEqual(calls(), ['quick']);
+  assert.deepEqual(calls(), ['quick', 'check']);
 });
 
 test('exam questions come from code; one left out costs one small repair call; later files only add', async () => {
@@ -132,7 +132,7 @@ test('exam questions come from code; one left out costs one small repair call; l
   await start(id);
   const s = await until(id, settled);
   assert.equal(s.status, 'ready', s.message);
-  assert.deepEqual(calls().slice(n), ['quick', 'repair']);
+  assert.deepEqual(calls().slice(n), ['quick', 'repair', 'check']);
   assert.equal((await req('GET', `/api/sessions/${id}/parts/p1`)).text, before);
   const added = s.parts.filter(p => p.version === 'quick').at(-1);
   assert.equal(added.exam, 1);
@@ -162,7 +162,7 @@ test('usage limit mid-stream keeps the finished part; resume writes only the res
   await start(id);
   const t = await until(id, settled);
   assert.equal(t.status, 'ready', t.message);
-  assert.match(fs.readFileSync(path.join(data, 'task.log'), 'utf8').trim().split('\n').at(-1), /already exist, do not repeat them: Queues/);
+  assert.match(fs.readFileSync(path.join(data, 'task.log'), 'utf8').trim().split('\n').findLast(x => x.startsWith('MODE quick')), /already exist, do not repeat them: Queues/);
 });
 
 test('server killed mid-run: session comes back paused and resumes', async () => {
@@ -221,4 +221,69 @@ test('a textbook is never taught alone, and also goes with lectures added later'
   assert.ok(second.parts.length > first.parts.length);
   const book = second.files.find(f => f.name === 'Book.txt');
   assert.deepEqual([book.kind, book.status], ['reference', 'read']);
+});
+
+test('what the lesson leaves out is asked for once; notes reach the writer; explain adds a chapter', async () => {
+  mode('gappy');
+  fs.rmSync(path.join(data, 'calls.log'), { force: true });
+  const made = await req('POST', '/api/sessions', { body: JSON.stringify({ title: 'Gaps', notes: 'I am weak at order' }) });
+  const id = made.json.id;
+  await req('PUT', `/api/sessions/${id}/files?name=notes.txt`, { body: 'A queue is first in first out.' });
+  await start(id);
+  let s = await until(id, settled);
+  assert.deepEqual([s.status, calls(), s.parts.length], ['ready', ['quick', 'cover', 'check'], 2]);
+  assert.deepEqual(s.parts.flatMap(p => p.warnings), []);
+  assert.match(fs.readFileSync(path.join(data, 'learner.log'), 'utf8'), /weak at order/);
+
+  mode('ok');
+  assert.equal((await req('POST', `/api/sessions/${id}/explain`, { body: JSON.stringify({ request: '  ' }) })).status, 400);
+  assert.equal((await req('POST', `/api/sessions/${id}/explain`, { body: JSON.stringify({ request: 'order again' }) })).status, 200);
+  s = await until(id, x => settled(x) && x.parts.length === 3);
+  assert.deepEqual([s.status, s.explain, calls().slice(-2), s.parts.at(-1).status], ['ready', [], ['explain', 'check'], 'ready']);
+});
+
+test('the command line makes a lesson from a file and wishes', async () => {
+  mode('ok');
+  const file = path.join(data, 'cli.txt');
+  fs.writeFileSync(file, 'A stack is last in first out.');
+  const run = args => new Promise(resolve => {
+    const child = spawn(process.execPath, [path.join(here, '../bin/study.mjs'), ...args], { env });
+    let out = '';
+    child.stdout.on('data', d => out += d);
+    child.stderr.on('data', d => out += d);
+    child.on('close', code => resolve({ code, out }));
+  });
+  const bad = await run(['make', 'T', path.join(data, 'nope.pdf')]);
+  assert.deepEqual([bad.code, /No such file/.test(bad.out)], [1, true]);
+  const good = await run(['make', 'Stacks', file, '--notes', 'slowly']);
+  assert.equal(good.code, 0, good.out);
+  assert.match(good.out, /Done\. 1 chapters: http:\/\/localhost:\d+\/#\/s\/[a-f0-9]{16}/);
+});
+
+test('the proofreader replaces a wrong board, and its spoken line is recorded', async () => {
+  mode('sloppy');
+  fs.rmSync(path.join(data, 'calls.log'), { force: true });
+  const id = await newSession();
+  await start(id);
+  const s = await until(id, settled);
+  assert.deepEqual([s.status, calls()], ['ready', ['quick', 'check']]);
+  const { json } = await req('GET', `/api/sessions/${id}/parts/${s.parts[0].id}`);
+  assert.equal(json.scenes.length, 1);
+  assert.equal(json.scenes[0].steps[0].say, 'Now it is right.');
+  assert.ok(json.scenes[0].steps[0].audio);
+  // same ids as before, so saved progress still points at it
+  assert.deepEqual([json.scenes[0].id, json.scenes[0].steps[0].id, json.rev, s.parts[0].rev, s.todo], ['p1-s1', 'p1-s1-1', 1, 1, undefined]);
+});
+
+test('a pause during the proofreading does not write the lesson twice', async () => {
+  mode('slowcheck');
+  fs.rmSync(path.join(data, 'calls.log'), { force: true });
+  const id = await newSession();
+  await start(id);
+  await until(id, () => calls().includes('check'));
+  await req('POST', `/api/sessions/${id}/pause`);
+  mode('ok');
+  await start(id);
+  const s = await until(id, settled);
+  assert.deepEqual([s.status, calls(), s.parts.length, s.parts[0].checked], ['ready', ['quick', 'check', 'check'], 1, true]);
 });

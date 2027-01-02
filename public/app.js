@@ -52,6 +52,9 @@ function shell(...content) {
     h('main', {}, content));
 }
 
+const notesBox = (id, label, attrs) => [h('label', { for: id }, label),
+  h('textarea', { id, rows: 3, maxlength: 4000, dir: 'auto', 'data-k': id, ...attrs })];
+
 const errorLine = () => h('p', { class: 'error', role: 'alert', hidden: true });
 const showError = (el, e) => { el.textContent = e.message || String(e); el.hidden = false; };
 
@@ -85,13 +88,14 @@ function home() {
   const list = h('ul', { class: 'sessions' });
   const err = errorLine();
   const name = h('input', { type: 'text', id: 'newname', placeholder: 'Operations Research, week 3', maxlength: 120, dir: 'auto', autocomplete: 'off' });
+  const [notesLabel, notes] = notesBox('newnotes', 'Weak spots or anything to explain specially? (optional)', { placeholder: 'I never get why LZW decoding can rebuild the dictionary' });
   const create = h('form', { class: 'create', onsubmit: async e => {
     e.preventDefault();
     try {
-      const s = await api('POST', '/api/sessions', { title: name.value.trim() || 'Untitled session' });
+      const s = await api('POST', '/api/sessions', { title: name.value.trim() || 'Untitled session', notes: notes.value });
       location.hash = sessionURL(s.id);
     } catch (x) { showError(err, x); }
-  } }, h('label', { for: 'newname' }, 'What do you want to learn?'), h('div', {}, name, h('button', { class: 'primary' }, 'New session')));
+  } }, h('label', { for: 'newname' }, 'What do you want to learn?'), h('div', {}, name, h('button', { class: 'primary' }, 'New session')), notesLabel, notes);
 
   root.replaceChildren(shell(
     alerts,
@@ -143,13 +147,21 @@ function sessionPage(id) {
       upload([new File([paste.value], `pasted-${Date.now()}.txt`)]); paste.value = '';
     } }, 'Add text')));
   const files = h('ul', { class: 'files' });
+  const [notesLabel, notes] = notesBox('notes', 'Weak spots or anything to explain specially? (optional)', { onchange: () => run(() => api('PATCH', sid(id), { notes: notes.value })) });
+  const [askLabel, question] = notesBox('ask', 'Still unclear? Say what, and get one more chapter on it.', {});
+  // outside the redrawn lesson, or every update would take the cursor out of it
+  const askForm = h('form', { class: 'explain', hidden: true, onsubmit: async e => {
+    e.preventDefault();
+    if (!question.value.trim()) return question.focus();
+    if (await run(() => api('POST', sid(id) + '/explain', { request: question.value }))) question.value = '';
+  } }, askLabel, question, h('button', { 'data-k': 'explain' }, 'Explain it again'));
   const action = h('div', { class: 'action' });
   const lesson = h('div', {});
 
   root.replaceChildren(shell(alerts, name, err,
     h('div', { class: 'cols' },
-      h('div', {}, drop, files, action),
-      lesson)));
+      h('div', {}, drop, files, h('div', { class: 'notes' }, notesLabel, notes), action),
+      h('div', {}, lesson, askForm))));
 
   async function run(fn) {
     err.hidden = true;
@@ -175,6 +187,7 @@ function sessionPage(id) {
   function render() {
     if (!s) return;
     if (document.activeElement !== name) name.value = s.title;
+    if (document.activeElement !== notes) notes.value = s.notes || '';
     document.title = `${s.title} · Study Portal`;
     swap(alerts, ...banners(health, s, () => check(true)));
     const all = s.files || [];
@@ -212,6 +225,7 @@ function sessionPage(id) {
   function renderLesson() {
     const v = lessonVersion(s), list = partsIn(s, v);
     const longer = v === 'quick' ? partsIn(s, 'full').filter(p => p.status === 'ready') : [];
+    askForm.hidden = v !== 'quick' || !list.length;
     if (!list.length) return swap(lesson);
     const done = new Set(s.progress?.donePartIds || []);
     const words = { planned: 'Waiting', writing: 'Being written', voicing: 'Recording voice', error: 'Failed' };
