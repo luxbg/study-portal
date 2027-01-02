@@ -104,3 +104,14 @@ npm test
 Node without npm packages, plain JavaScript in the browser, Python for reading files and for the voice. [TEACH.md](TEACH.md) explains how a lesson is made, and [prompts/lesson.md](prompts/lesson.md) is what Claude is told.
 
 Built with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) for the voice, [KaTeX](https://katex.org) for formulas and [PyMuPDF](https://pymupdf.readthedocs.io) for PDFs.
+
+## License
+
+[MIT](LICENSE) for the code in this repository.
+
+Setup also downloads parts with their own licenses, and those still apply to them. If you share or host a version that includes them, check these first:
+
+- [PyMuPDF](https://pymupdf.readthedocs.io) and its companion packages, which read PDFs: AGPL-3.0, or a commercial license from Artifex.
+- [phonemizer](https://github.com/bootphon/phonemizer) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng), which the voice uses for pronunciation: GPL-3.0 or later.
+
+KaTeX is included under its own [MIT license](public/vendor/katex/LICENSE).
