@@ -9,6 +9,10 @@ It runs on your own Mac and uses **your own Claude Code** account to write the l
 ## What it does
 
 - **Reads** PDF, PowerPoint, Word, images and text, including diagrams and scanned pages.
+- **Researches first**, so a thin or confusing slide is still explained from the ground up.
+- **Leaves nothing out.** The writer lists everything the lecture says; code checks that it is all taught and asks again for what is missing.
+- **Proofreads itself.** A second pass redoes every example and fixes wrong boards. It can still miss things.
+- **Listens to you.** Say where you are weak, and ask for any part again.
 - **Teaches** in a fixed order that makes hard things easy to follow: the problem, the idea in plain words, a tiny example, and only then the terms and formulas. The rules come from [research on teaching](prompts/teaching-sources.md).
 - **Writes on the board as it talks.** Formulas grow piece by piece, and whatever is being explained lights up.
 - **Shows the thing itself.** Pixel grids with real shades and colours, simple drawings and trees, built up as it talks.
@@ -47,7 +51,7 @@ claude auth login
 
 Press **Check again** on the home page, and it should say "Connected to Claude Code".
 
-A 35 to 50 page lecture took about 1 to 1.5% of a Pro plan's 5-hour limit in our tests. The portal shows an estimate for every lesson.
+The portal shows an estimate for every lesson.
 
 ## Use
 
@@ -65,13 +69,29 @@ To see a small lesson without using Claude, run `npm run demo` and restart the p
 | C | Captions |
 | F | Full screen |
 
+## From Claude Code
+
+Let any Claude Code session use the portal instead of writing study material itself:
+
+```bash
+node bin/study.mjs install-skill
+```
+
+Then say "use the study portal for this lecture, I'm weak at X". Or run it yourself:
+
+```bash
+node bin/study.mjs make "Multimedia: compression" lecture.pdf --notes "I never get LZW decoding"
+```
+
+`explain <session id> "what is unclear"` adds a chapter on that to the same lesson.
+
 ## Your files
 
 Your files, lessons and recordings stay in `data/` on your computer, and git ignores that folder. The voice and the text recognition run locally. To write a lesson, the text and page pictures are sent to Claude through your own Claude Code account.
 
 ## Good to know
 
-- **Lessons can contain mistakes.** Nothing double-checks them against your slides. The player shows the source pages, so look there when something seems off.
+- **Lessons can contain mistakes.** A second pass checks the examples, but it can miss things. The player shows the source pages, so look there when something seems off.
 - Mac only. The voice speaks English.
 - Above about 200 pages at once, Claude gets the text of the remaining pages but not their pictures.
 

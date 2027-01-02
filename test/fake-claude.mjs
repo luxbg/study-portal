@@ -11,6 +11,7 @@ const content = JSON.parse(fs.readFileSync(0, 'utf8')).message.content;
 const task = content.at(-1).text;
 const stage = task.match(/MODE (\w+)/)[1];
 fs.appendFileSync(at('calls.log'), `${stage}\n`);
+fs.appendFileSync(at('learner.log'), content.find(c => c.text?.startsWith('<learner>'))?.text ?? '');
 fs.appendFileSync(at('task.log'), `${task.replace(/\n/g, ' ')}\n`);
 
 const emit = x => console.log(JSON.stringify(x));
@@ -19,7 +20,12 @@ const end = (result, is_error = false) => { emit({ type: 'result', is_error, res
 
 if (mode === 'auth') end('Failed to authenticate: this login reached its time limit', true);
 else if (mode === 'hang') setInterval(() => {}, 1000);
-else {
+else if (stage === 'check') {
+  // "sloppy": the proofreader finds a wrong board and rewrites it
+  if (mode === 'sloppy') send('PART fix | fix\nSCENE Line | 1:1\nwork w:\n- fixed\nSAY {w} Now it is right.\nEND\n');
+  else send('OK');
+  end('');
+} else {
   const questions = [...content[0].text.matchAll(/^(q\d+) \(/gm)].map(m => m[1]);
   const part = title => `PART ${title} | Use a queue
 SCENE Line | 1:1
@@ -38,7 +44,10 @@ SAY So who leaves first?
 ASK reveal: Who leaves first?
 WHY The oldest one.
 `;
-  send(`${part(stage === 'repair' ? 'Exam practice' : 'Queues')}`);
+  // "gappy": the lesson forgets an item, the cover call brings it
+  if (mode === 'gappy') send(stage === 'quick' ? 'ITEM c1 | 1:1 | a line\nITEM c2 | 1:1 | priority order\n' : '');
+  const body = part(stage === 'repair' ? 'Exam practice' : stage === 'quick' ? 'Queues' : `Queues ${stage}`);
+  send(mode === 'gappy' ? body.replace('table t:', `COVERS ${stage === 'quick' ? 'c1' : 'c2'}\ntable t:`) : body);
   if (mode === 'limit') { send('PART Stacks | Newest first\n'); end('Claude AI usage limit reached', true); }
   if (stage === 'quick') send('SKIP Priority queues | Not asked\n');
   send('END\n');

@@ -49,6 +49,10 @@ const title = v => {
   need(typeof v === 'string' && v.trim() && v.length <= 200, 400, 'title must be 1-200 characters');
   return v.trim();
 };
+const prose = (v, what) => {
+  need(typeof v === 'string' && v.length <= 4000, 400, `${what} must be text up to 4000 characters`);
+  return v.trim();
+};
 function fileName(v) {
   need(typeof v === 'string' && v.length <= 200 && !/[/\\\x00-\x1f\x7f]/.test(v) && !v.startsWith('.'), 400, 'bad file name');
   need(UPLOADS.test(v), 415, 'unsupported file type (pdf, pptx, docx, txt, md, images)');
@@ -161,7 +165,7 @@ async function route(req, res) {
   const [, res1, id, sub, ...rest] = parts;
   if (res1 === 'health' && m === 'GET') {
     if (Date.now() - health.at > 10_000 || url.searchParams.has('fresh')) health = { at: Date.now(), claude: authStatus() };
-    return send(res, 200, { claude: await health.claude, voice: voiceStatus() });
+    return send(res, 200, { api: 2, claude: await health.claude, voice: voiceStatus() });
   }
   need(res1 === 'sessions', 404, 'not found');
   if (!id) {
@@ -170,14 +174,23 @@ async function route(req, res) {
     const b = await body(req);
     const language = b.language ?? 'en';
     need(typeof language === 'string' && /^[a-z]{2}$/.test(language), 400, 'bad language');
-    return send(res, 200, store.create(title(b.title), language));
+    const notes = prose(b.notes ?? '', 'notes');
+    const made = store.create(title(b.title), language);
+    if (notes) { made.notes = notes; store.save(made); }
+    return send(res, 200, made);
   }
   const s = store.get(id);
   need(s, 404, 'no such session');
 
   if (!sub) {
     if (m === 'GET') return send(res, 200, s);
-    if (m === 'PATCH') { s.title = title((await body(req)).title); store.save(s); return send(res, 200, s); }
+    if (m === 'PATCH') {
+      const b = await body(req);
+      if (b.notes !== undefined) s.notes = prose(b.notes, 'notes');
+      if (b.title !== undefined || b.notes === undefined) s.title = title(b.title);
+      store.save(s);
+      return send(res, 200, s);
+    }
     need(m === 'DELETE', 405, 'method not allowed');
     await pauseBuild(s);
     store.trash(s);
@@ -189,6 +202,15 @@ async function route(req, res) {
     need(s.files.length, 400, 'add a file first');
     const { version } = await body(req);
     need(version === undefined || version === 'quick', 400, 'there is one lesson now: version must be "quick" or left out');
+    startBuild(s);
+    return send(res, 200, s);
+  }
+  if (sub === 'explain' && m === 'POST') {
+    need(s.parts.length, 400, 'there is no lesson to add to yet');
+    const request = prose((await body(req)).request ?? '', 'request');
+    need(request, 400, 'say what to explain');
+    need((s.explain?.length ?? 0) < 5, 409, 'five requests are already waiting');
+    (s.explain ||= []).push(request);
     startBuild(s);
     return send(res, 200, s);
   }

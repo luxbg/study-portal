@@ -1,6 +1,12 @@
 # How lessons are made
 
-One continuous video per session: a natural teacher writing on a board. No story characters, no fixed template, no length target; time follows difficulty. Everything visual, the timing and the voice come from code. Claude makes one streamed call (`sonnet`, medium effort) and writes a compact script.
+One continuous video per session: a natural teacher writing on a board. No story characters, no fixed template, no length target; time follows difficulty. Everything visual, the timing and the voice come from code. Claude makes one streamed call (`sonnet`, medium effort, web search only) and writes a compact script. The script is the board's own language: `lib/script.mjs` compiles it to lesson JSON, and the board at any moment is computed from that JSON by `public/replay.js`.
+
+Coverage is checked by code, not trusted: `ITEM` lines list what the lecture says, `COVERS` lines say which scene teaches it. An item or a page with content that no playable scene has triggers one `cover` call; what is still missing after it shows as a warning on the chapter.
+
+Last, a separate `check` call proofreads the script: it redoes every example and rewrites a wrong scene. It lowers mistakes; it cannot promise none.
+
+Other tools come in through `bin/study.mjs` (`skill/study-portal/SKILL.md` tells them to).
 
 The order for a hard topic: the problem, the idea in plain words, a tiny case with easy numbers, then names and formulas, then the course's own example, then a pause to try one. The rules are in `prompts/lesson.md`, the research behind them in `prompts/teaching-sources.md`.
 
@@ -15,6 +21,8 @@ Reading files: text comes from the file itself, plus on-device Apple Vision text
 - Cues: `{w.2}` writes line 2 (all its pieces, one after another), `{w.2.1}` only piece 1. `{b.2}` / `{b.2.1}` the same for bars. `{*x}` underline, `{!x}` circle by hand, `{+x}` right, `{-x}` wrong. All accept `.2` and `.2.1`.
 - `{>x}` points (mark tone `point`, lasts until the next step). `PAUSE` after a SAY: `pause: true` on the step, two seconds of silence. SAY text is cut into steps of a sentence or two with a short rest after each.
 - `TRY question` after a SAY: the video pauses so the student can try. The solution is written in the SAY lines after it.
+
+- `ITEM c1 | 1:3 | text`, `NOTHING 1:1 | why` before the first PART; `COVERS c1 c2` inside a SCENE.
 
 ## Lesson JSON
 - scene.layout: `"board"` for new lessons (`single`/`split` stay valid for old ones). Items have slot `main` or `side`; side exists only if something is after RIGHT. 1-10 items.

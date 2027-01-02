@@ -455,3 +455,9 @@ td.tone-bad, th.tone-bad { background-color: var(--bad-bg); outline: 4px dashed 
 .pointed { border-radius: 6px; background-color: color-mix(in srgb, var(--accent) 32%, transparent); box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 32%, transparent); transition: background-color .25s, box-shadow .25s; }
 .bseg.pointed { box-shadow: inset 0 0 0 5px var(--accent); background-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .bseg.tone-bad { opacity: .5; }
+
+/* the student's own wishes, and asking for a part again */
+.create label[for="newnotes"] { margin-top: 14px; }
+.create textarea, .notes textarea, .explain textarea { width: 100%; resize: vertical; }
+.notes, .explain { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 16px 0; }
+.notes label, .explain label { font-weight: 600; font-size: 15px; }

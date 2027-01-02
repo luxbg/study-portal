@@ -52,6 +52,9 @@ function shell(...content) {
     h('main', {}, content));
 }
 
+const notesBox = (id, label, attrs) => [h('label', { for: id }, label),
+  h('textarea', { id, rows: 3, maxlength: 4000, dir: 'auto', 'data-k': id, ...attrs })];
+
 const errorLine = () => h('p', { class: 'error', role: 'alert', hidden: true });
 const showError = (el, e) => { el.textContent = e.message || String(e); el.hidden = false; };
 
@@ -85,13 +88,14 @@ function home() {
   const list = h('ul', { class: 'sessions' });
   const err = errorLine();
   const name = h('input', { type: 'text', id: 'newname', placeholder: 'Operations Research, week 3', maxlength: 120, dir: 'auto', autocomplete: 'off' });
+  const [notesLabel, notes] = notesBox('newnotes', 'Weak spots or anything to explain specially? (optional)', { placeholder: 'I never get why LZW decoding can rebuild the dictionary' });
   const create = h('form', { class: 'create', onsubmit: async e => {
     e.preventDefault();
     try {
-      const s = await api('POST', '/api/sessions', { title: name.value.trim() || 'Untitled session' });
+      const s = await api('POST', '/api/sessions', { title: name.value.trim() || 'Untitled session', notes: notes.value });
       location.hash = sessionURL(s.id);
     } catch (x) { showError(err, x); }
-  } }, h('label', { for: 'newname' }, 'What do you want to learn?'), h('div', {}, name, h('button', { class: 'primary' }, 'New session')));
+  } }, h('label', { for: 'newname' }, 'What do you want to learn?'), h('div', {}, name, h('button', { class: 'primary' }, 'New session')), notesLabel, notes);
 
   root.replaceChildren(shell(
     alerts,
@@ -143,12 +147,19 @@ function sessionPage(id) {
       upload([new File([paste.value], `pasted-${Date.now()}.txt`)]); paste.value = '';
     } }, 'Add text')));
   const files = h('ul', { class: 'files' });
+  const [notesLabel, notes] = notesBox('notes', 'Weak spots or anything to explain specially? (optional)', { onchange: () => run(() => api('PATCH', sid(id), { notes: notes.value })) });
+  const [askLabel, question] = notesBox('ask', 'Still unclear? Say what, and get one more chapter on it.', {});
+  const askForm = h('form', { class: 'explain', onsubmit: async e => {
+    e.preventDefault();
+    if (!question.value.trim()) return question.focus();
+    if (await run(() => api('POST', sid(id) + '/explain', { request: question.value }))) question.value = '';
+  } }, askLabel, question, h('button', { 'data-k': 'explain' }, 'Explain it again'));
   const action = h('div', { class: 'action' });
   const lesson = h('div', {});
 
   root.replaceChildren(shell(alerts, name, err,
     h('div', { class: 'cols' },
-      h('div', {}, drop, files, action),
+      h('div', {}, drop, files, h('div', { class: 'notes' }, notesLabel, notes), action),
       lesson)));
 
   async function run(fn) {
@@ -175,6 +186,7 @@ function sessionPage(id) {
   function render() {
     if (!s) return;
     if (document.activeElement !== name) name.value = s.title;
+    if (document.activeElement !== notes) notes.value = s.notes || '';
     document.title = `${s.title} · Study Portal`;
     swap(alerts, ...banners(health, s, () => check(true)));
     const all = s.files || [];
@@ -244,6 +256,7 @@ function sessionPage(id) {
           : h('span', { class: 'button', 'aria-disabled': 'true' }, 'Not ready yet'),
         h('p', {}, h('strong', {}, min ? `${min} min` : 'Lesson'), h('small', {}, plural(list.length, 'chapter')))),
       h('ol', { class: 'chapters' }, list.map(chapter)),
+      askForm,
       percent ? h('small', { class: 'usage' }, `Making it used about ${percent}% of a 5-hour limit (estimate). Not double-checked against the slides.`) : null,
       skipped.length ? h('details', {},
         h('summary', { 'data-k': 'skipped' }, `Left out of the lesson (${skipped.length})`),

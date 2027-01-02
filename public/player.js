@@ -482,6 +482,8 @@ export function mountPlayer(root, sessionId, partId) {
     if (n !== idx || phase !== 'say' || !endCard.hidden || waiting) return goto(n, { at });
     exact = true;
     clock.seek(at * clock.duration());
+    // audio that ran to its end (the rest between steps) stays stopped after a seek
+    if (playing) clock.play(blocked);
     endedAt = 0;
     draw(true); showCaption(); paint(); save();
   }
